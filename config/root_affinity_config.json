@@ -10,7 +10,7 @@
   "neutralizeVanillaDemandMultiplier": true,
   "demandMultiplierAt5Roots": 1.0,
   "turbidityCoefficient": 1.28,
-  "nonMatchingRootWeight": 1.0,
+  "nonMatchingRootWeight": 0,
   "minSpeedMultiplier": 0.08,
   "maxSpeedMultiplier": 25.0,
   "affinity": {
