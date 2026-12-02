@@ -1,0 +1,1578 @@
+{
+  "alchemyForge": {
+    "kinds": [
+      {
+        "id": "pill.youth_preserving",
+        "name": "驻颜丹",
+        "items": [
+          "item.youth_preserving_pill"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.spirit_gathering"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "items": [
+              "item.sunken_medicine_lotus_seed"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "fixedTier": true
+      },
+      {
+        "id": "pill.youth_restoring",
+        "name": "复容丹",
+        "items": [
+          "item.youth_restoring_pill"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.spirit_gathering"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "items": [
+              "item.sunken_medicine_lotus_seed"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "fixedTier": true
+      },
+      {
+        "id": "pill.cultivation_pill",
+        "name": "修为",
+        "families": [
+          "pill.cultivation_pill"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.spirit_gathering"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "alchemy.catalyst.dew"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "yieldBase": 2,
+        "yieldCap": 4
+      },
+      {
+        "id": "pill.body_track",
+        "name": "炼体",
+        "families": [
+          "pill.body_track"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.flesh_mending"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "alchemy.catalyst.core"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "yieldBase": 2,
+        "yieldCap": 4
+      },
+      {
+        "id": "pill.spirit_track",
+        "name": "炼神",
+        "families": [
+          "pill.spirit_track"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.mind_calming"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "class.stone_jade"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "yieldBase": 2,
+        "yieldCap": 4
+      },
+      {
+        "id": "pill.breakthrough.tier1",
+        "name": "筑基丹",
+        "items": [
+          "item.foundation_establishment_pill"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.foundation"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "items": [
+              "item.dark_yellow_lotus_root"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "fixedTier": true
+      },
+      {
+        "id": "pill.breakthrough.tier2",
+        "name": "朝元丹",
+        "items": [
+          "item.court_origin_pill"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.foundation"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "items": [
+              "item.water_source_spirit_apricot"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "fixedTier": true
+      },
+      {
+        "id": "pill.breakthrough.tier3",
+        "name": "破化丹",
+        "items": [
+          "item.transformation_breaking_pill"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.foundation"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "items": [
+              "item.heaven_origin_fruit"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "fixedTier": true
+      },
+      {
+        "id": "pill.breakthrough.tier4",
+        "name": "神破丹",
+        "items": [
+          "item.spirit_breaking_pill"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.foundation"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "items": [
+              "item.craving_wrath_fruit"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "fixedTier": true
+      },
+      {
+        "id": "pill.foundation_settling",
+        "name": "稳基",
+        "families": [
+          "pill.foundation_settling"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.foundation"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "alchemy.catalyst.fat"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "liftToLowest": true,
+        "liftedPieceFactor": 2
+      },
+      {
+        "id": "pill.wound_healing",
+        "name": "疗伤",
+        "families": [
+          "pill.wound_healing"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.flesh_mending"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "alchemy.catalyst.beast_essence"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 4,
+        "maxPieces": 8,
+        "yieldBase": 3,
+        "yieldCap": 6
+      },
+      {
+        "id": "pill.body_hardening",
+        "name": "御伐",
+        "families": [
+          "pill.body_hardening"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.flesh_mending"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "class.stone_jade"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 4,
+        "maxPieces": 8,
+        "yieldBase": 3,
+        "yieldCap": 6
+      },
+      {
+        "id": "pill.keen_attack",
+        "name": "杀伐",
+        "families": [
+          "pill.keen_attack"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.blaze"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "class.stone_jade"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 4,
+        "maxPieces": 8,
+        "yieldBase": 3,
+        "yieldCap": 6
+      },
+      {
+        "id": "pill.spell_attack",
+        "name": "道法",
+        "families": [
+          "pill.spell_attack"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.blaze"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "alchemy.catalyst.fat"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 4,
+        "maxPieces": 8,
+        "yieldBase": 3,
+        "yieldCap": 6
+      },
+      {
+        "id": "pill.spell_ward",
+        "name": "御法",
+        "families": [
+          "pill.spell_ward"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.detox"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "alchemy.catalyst.fat"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 4,
+        "maxPieces": 8,
+        "yieldBase": 3,
+        "yieldCap": 6
+      },
+      {
+        "id": "pill.focus_restore",
+        "name": "回灵",
+        "families": [
+          "pill.focus_restore"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.mind_calming"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "alchemy.catalyst.dew"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 4,
+        "maxPieces": 8,
+        "yieldBase": 3,
+        "yieldCap": 6
+      },
+      {
+        "id": "pill.focus_boost",
+        "name": "灵力上限",
+        "families": [
+          "pill.focus_boost"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.mind_calming"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "alchemy.catalyst.core"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 4,
+        "maxPieces": 8,
+        "yieldBase": 3,
+        "yieldCap": 6
+      },
+      {
+        "id": "pill.clear_heart",
+        "name": "清心",
+        "families": [
+          "pill.clear_heart"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.mind_calming"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "alchemy.catalyst.beast_essence"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 4,
+        "maxPieces": 8,
+        "yieldBase": 3,
+        "yieldCap": 6
+      },
+      {
+        "id": "pill.poison",
+        "name": "毒",
+        "families": [
+          "pill.poison"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.detox"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "class.stone_jade"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 4,
+        "maxPieces": 8,
+        "yieldBase": 3,
+        "yieldCap": 6
+      },
+      {
+        "id": "pill.antidote",
+        "name": "解毒",
+        "families": [
+          "pill.antidote"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.detox"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "alchemy.catalyst.beast_essence"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 4,
+        "maxPieces": 8,
+        "yieldBase": 3,
+        "yieldCap": 6
+      },
+      {
+        "id": "pill.insight",
+        "name": "悟性",
+        "families": [
+          "pill.insight"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.insight"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "alchemy.catalyst.dew"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 4,
+        "maxPieces": 8,
+        "yieldBase": 3,
+        "yieldCap": 6
+      },
+      {
+        "id": "pill.wisdom_opening_pill",
+        "name": "开慧",
+        "families": [
+          "pill.wisdom_opening"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.insight"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "items": [
+              "item.five_source_dao_fluid"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12
+      },
+      {
+        "id": "pill.longevity",
+        "name": "延寿",
+        "families": [
+          "pill.longevity"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.longevity"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "alchemy.catalyst.dew"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "yieldBase": 2,
+        "yieldCap": 4
+      },
+      {
+        "id": "pill.beast_origin",
+        "name": "喂兽",
+        "families": [
+          "pill.beast_origin"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.beast_taming"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "alchemy.catalyst.core"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "yieldBase": 2,
+        "yieldCap": 4,
+        "liftToLowest": true
+      },
+      {
+        "id": "pill.root_mending.metal",
+        "facilityTags": [
+          "craft.root_mending"
+        ],
+        "name": "融根丹·金",
+        "items": [
+          "item.root_mending_pill_metal"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "class.metal_sand"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "items": [
+              "item.mother_fruit_metal"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "fixedTier": true
+      },
+      {
+        "id": "pill.root_mending.wood",
+        "facilityTags": [
+          "craft.root_mending"
+        ],
+        "name": "融根丹·木",
+        "items": [
+          "item.root_mending_pill_wood"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.flesh_mending"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "items": [
+              "item.mother_fruit_wood"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "fixedTier": true
+      },
+      {
+        "id": "pill.root_mending.water",
+        "facilityTags": [
+          "craft.root_mending"
+        ],
+        "name": "融根丹·水",
+        "items": [
+          "item.root_mending_pill_water"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.catalyst.dew"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "items": [
+              "item.mother_fruit_water"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "fixedTier": true
+      },
+      {
+        "id": "pill.root_mending.fire",
+        "facilityTags": [
+          "craft.root_mending"
+        ],
+        "name": "融根丹·火",
+        "items": [
+          "item.root_mending_pill_fire"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "class.fire_crystal"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "items": [
+              "item.mother_fruit_fire"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "fixedTier": true
+      },
+      {
+        "id": "pill.root_mending.earth",
+        "facilityTags": [
+          "craft.root_mending"
+        ],
+        "name": "融根丹·土",
+        "items": [
+          "item.root_mending_pill_earth"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "class.stone_jade"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "items": [
+              "item.mother_fruit_earth"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "fixedTier": true
+      },
+      {
+        "id": "pill.seclusion_restore",
+        "name": "行气",
+        "families": [
+          "pill.seclusion_restore"
+        ],
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.mind_calming",
+              "alchemy.main.spirit_gathering"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true,
+            "allClasses": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "classes": [
+              "alchemy.catalyst.dew"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "yieldBase": 2,
+        "yieldCap": 4
+      },
+      {
+        "id": "pill.qingzhang",
+        "name": "清瘴丹",
+        "items": [
+          "item.qingzhang_pill"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.mind_calming",
+              "alchemy.main.detox"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true,
+            "allClasses": true
+          },
+          {
+            "role": "catalyst",
+            "name": "药引",
+            "items": [
+              "item.immortal_reed_grass"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          }
+        ],
+        "minPieces": 4,
+        "maxPieces": 8,
+        "fixedTier": true,
+        "yieldBase": 3,
+        "yieldCap": 6
+      },
+      {
+        "id": "food.body_meal",
+        "name": "补身膳",
+        "families": [
+          "food.body_meal"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.flesh_mending"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "base",
+            "name": "底料",
+            "classes": [
+              "class.meat"
+            ],
+            "min": 2,
+            "max": 0,
+            "tier": false
+          }
+        ],
+        "minPieces": 4,
+        "maxPieces": 8,
+        "yieldBase": 3,
+        "yieldCap": 6,
+        "days": 1
+      },
+      {
+        "id": "food.mind_meal",
+        "name": "安神膳",
+        "families": [
+          "food.mind_meal"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "主药",
+            "classes": [
+              "alchemy.main.mind_calming"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          },
+          {
+            "role": "base",
+            "name": "底料",
+            "classes": [
+              "class.grain"
+            ],
+            "min": 2,
+            "max": 0,
+            "tier": false
+          }
+        ],
+        "minPieces": 4,
+        "maxPieces": 8,
+        "yieldBase": 3,
+        "yieldCap": 6,
+        "days": 1
+      },
+      {
+        "id": "food.staple",
+        "name": "饭食",
+        "families": [
+          "food.staple"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "catalyst",
+            "name": "佐料",
+            "classes": [
+              "alchemy.main.foundation"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          },
+          {
+            "role": "main",
+            "name": "谷菌",
+            "classes": [
+              "class.grain"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          }
+        ],
+        "minPieces": 4,
+        "maxPieces": 8,
+        "yieldBase": 3,
+        "yieldCap": 6,
+        "days": 1
+      },
+      {
+        "id": "food.wine",
+        "name": "酒",
+        "families": [
+          "food.wine"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "catalyst",
+            "name": "酒曲",
+            "items": [
+              "item.wine_starter"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": false
+          },
+          {
+            "role": "main",
+            "name": "酿料",
+            "classes": [
+              "class.grain",
+              "alchemy.main.spirit_gathering"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          }
+        ],
+        "minPieces": 6,
+        "maxPieces": 12,
+        "yieldBase": 2,
+        "yieldCap": 4,
+        "days": 7
+      },
+      {
+        "id": "food.beast_meal.meat",
+        "name": "荤兽膳",
+        "families": [
+          "food.beast_meal.meat"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "catalyst",
+            "name": "引兽果",
+            "classes": [
+              "alchemy.main.beast_taming"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": true
+          },
+          {
+            "role": "main",
+            "name": "兽肉",
+            "classes": [
+              "class.meat"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          }
+        ],
+        "minPieces": 4,
+        "maxPieces": 8,
+        "yieldBase": 3,
+        "yieldCap": 6,
+        "days": 1
+      },
+      {
+        "id": "food.beast_meal.grain",
+        "name": "素兽膳",
+        "families": [
+          "food.beast_meal.grain"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "catalyst",
+            "name": "引兽果",
+            "classes": [
+              "alchemy.main.beast_taming"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": true
+          },
+          {
+            "role": "main",
+            "name": "谷菌",
+            "classes": [
+              "class.grain"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          }
+        ],
+        "minPieces": 4,
+        "maxPieces": 8,
+        "yieldBase": 3,
+        "yieldCap": 6,
+        "days": 1
+      },
+      {
+        "id": "food.delicacy",
+        "name": "珍馐",
+        "families": [
+          "food.delicacy"
+        ],
+        "playerOnly": true,
+        "liftToLowest": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "天材地宝",
+            "min": 1,
+            "max": 1,
+            "tier": true,
+            "wonder": true
+          },
+          {
+            "role": "grain",
+            "name": "谷菌",
+            "classes": [
+              "class.grain"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": false
+          },
+          {
+            "role": "base",
+            "name": "兽肉",
+            "classes": [
+              "class.meat"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": false
+          }
+        ],
+        "minPieces": 3,
+        "maxPieces": 6,
+        "days": 3
+      },
+      {
+        "id": "food.mood_delicacy",
+        "name": "宁心珍馐",
+        "families": [
+          "food.mood_delicacy"
+        ],
+        "playerOnly": true,
+        "liftToLowest": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "宁心天材地宝",
+            "items": [
+              "item.plain_heart_orchid",
+              "item.clear_heart_lotus_root",
+              "item.forget_sorrow_grass",
+              "item.soul_settling_jade",
+              "item.void_calm_lotus"
+            ],
+            "min": 1,
+            "max": 1,
+            "tier": true
+          },
+          {
+            "role": "grain",
+            "name": "谷菌",
+            "classes": [
+              "class.grain"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": false
+          },
+          {
+            "role": "base",
+            "name": "兽肉",
+            "classes": [
+              "class.meat"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": false
+          }
+        ],
+        "minPieces": 3,
+        "maxPieces": 6,
+        "days": 3
+      },
+      {
+        "id": "pill.custom.root_affinity.essence_metal",
+        "name": "金灵根精粹",
+        "families": [
+          "pill.custom.root_affinity.essence_metal"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "金灵粹果",
+            "items": [
+              "item.custom.root_affinity.essence_fruit_metal_g1",
+              "item.custom.root_affinity.essence_fruit_metal_g2",
+              "item.custom.root_affinity.essence_fruit_metal_g3",
+              "item.custom.root_affinity.essence_fruit_metal_g4",
+              "item.custom.root_affinity.essence_fruit_metal_g5"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          }
+        ],
+        "minPieces": 9,
+        "maxPieces": 18,
+        "yieldBase": 2,
+        "yieldCap": 2
+      },
+      {
+        "id": "pill.custom.root_affinity.essence_wood",
+        "name": "木灵根精粹",
+        "families": [
+          "pill.custom.root_affinity.essence_wood"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "木灵粹果",
+            "items": [
+              "item.custom.root_affinity.essence_fruit_wood_g1",
+              "item.custom.root_affinity.essence_fruit_wood_g2",
+              "item.custom.root_affinity.essence_fruit_wood_g3",
+              "item.custom.root_affinity.essence_fruit_wood_g4",
+              "item.custom.root_affinity.essence_fruit_wood_g5"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          }
+        ],
+        "minPieces": 9,
+        "maxPieces": 18,
+        "yieldBase": 2,
+        "yieldCap": 2
+      },
+      {
+        "id": "pill.custom.root_affinity.essence_water",
+        "name": "水灵根精粹",
+        "families": [
+          "pill.custom.root_affinity.essence_water"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "水灵粹果",
+            "items": [
+              "item.custom.root_affinity.essence_fruit_water_g1",
+              "item.custom.root_affinity.essence_fruit_water_g2",
+              "item.custom.root_affinity.essence_fruit_water_g3",
+              "item.custom.root_affinity.essence_fruit_water_g4",
+              "item.custom.root_affinity.essence_fruit_water_g5"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          }
+        ],
+        "minPieces": 9,
+        "maxPieces": 18,
+        "yieldBase": 2,
+        "yieldCap": 2
+      },
+      {
+        "id": "pill.custom.root_affinity.essence_fire",
+        "name": "火灵根精粹",
+        "families": [
+          "pill.custom.root_affinity.essence_fire"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "火灵粹果",
+            "items": [
+              "item.custom.root_affinity.essence_fruit_fire_g1",
+              "item.custom.root_affinity.essence_fruit_fire_g2",
+              "item.custom.root_affinity.essence_fruit_fire_g3",
+              "item.custom.root_affinity.essence_fruit_fire_g4",
+              "item.custom.root_affinity.essence_fruit_fire_g5"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          }
+        ],
+        "minPieces": 9,
+        "maxPieces": 18,
+        "yieldBase": 2,
+        "yieldCap": 2
+      },
+      {
+        "id": "pill.custom.root_affinity.essence_earth",
+        "name": "土灵根精粹",
+        "families": [
+          "pill.custom.root_affinity.essence_earth"
+        ],
+        "playerOnly": true,
+        "slots": [
+          {
+            "role": "main",
+            "name": "土灵粹果",
+            "items": [
+              "item.custom.root_affinity.essence_fruit_earth_g1",
+              "item.custom.root_affinity.essence_fruit_earth_g2",
+              "item.custom.root_affinity.essence_fruit_earth_g3",
+              "item.custom.root_affinity.essence_fruit_earth_g4",
+              "item.custom.root_affinity.essence_fruit_earth_g5"
+            ],
+            "min": 1,
+            "max": 0,
+            "tier": true
+          }
+        ],
+        "minPieces": 9,
+        "maxPieces": 18,
+        "yieldBase": 2,
+        "yieldCap": 2
+      }
+    ],
+    "groups": [
+      {
+        "name": "修炼行气",
+        "classes": [
+          "pill.cultivation_pill",
+          "pill.body_track",
+          "pill.spirit_track",
+          "pill.seclusion_restore"
+        ]
+      },
+      {
+        "name": "神念心境",
+        "classes": [
+          "pill.focus_restore",
+          "pill.focus_boost",
+          "pill.clear_heart",
+          "pill.insight",
+          "pill.qingzhang",
+          "pill.wisdom_opening_pill"
+        ]
+      },
+      {
+        "name": "突破根基",
+        "classes": [
+          "pill.breakthrough.tier1",
+          "pill.breakthrough.tier2",
+          "pill.breakthrough.tier3",
+          "pill.breakthrough.tier4",
+          "pill.foundation_settling",
+          "pill.root_mending.metal",
+          "pill.root_mending.wood",
+          "pill.root_mending.water",
+          "pill.root_mending.fire",
+          "pill.root_mending.earth",
+          "pill.custom.root_affinity.essence_metal",
+          "pill.custom.root_affinity.essence_wood",
+          "pill.custom.root_affinity.essence_water",
+          "pill.custom.root_affinity.essence_fire",
+          "pill.custom.root_affinity.essence_earth"
+        ]
+      },
+      {
+        "name": "延寿驻颜",
+        "classes": [
+          "pill.youth_preserving",
+          "pill.youth_restoring",
+          "pill.longevity"
+        ]
+      },
+      {
+        "name": "疗伤解毒",
+        "classes": [
+          "pill.wound_healing",
+          "pill.antidote"
+        ]
+      },
+      {
+        "name": "毒物",
+        "classes": [
+          "pill.poison"
+        ]
+      },
+      {
+        "name": "斗法增益",
+        "classes": [
+          "pill.body_hardening",
+          "pill.keen_attack",
+          "pill.spell_attack",
+          "pill.spell_ward"
+        ]
+      },
+      {
+        "name": "灵兽",
+        "classes": [
+          "pill.beast_origin"
+        ]
+      },
+      {
+        "name": "灵膳",
+        "classes": [
+          "food.body_meal",
+          "food.mind_meal",
+          "food.staple",
+          "food.wine",
+          "food.beast_meal.meat",
+          "food.beast_meal.grain",
+          "food.delicacy",
+          "food.mood_delicacy"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,779 @@
+{
+  "items": [
+    {
+      "id": "item.custom.root_affinity.essence_fruit_metal_g1",
+      "displayName": "一阶金灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 1,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_metal",
+      "purpose": "蕴含纯净金行灵气的一阶灵果，坊市偶有流落。可用 2 枚作种栽入自家灵田（基础月产 2–4 枚），亦可取 9–18 枚于丹房炼成 2 颗一阶金灵根精粹。",
+      "baseValueStones": 500
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_metal_g1",
+      "displayName": "一阶金灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 1,
+      "family": "pill.custom.root_affinity.essence_metal",
+      "visualForm": "pill.form.root_metal",
+      "purpose": "以 9–18 枚一阶金灵粹果炼成的灵粹，仅限拥有第 1 阶金灵根者服用。按品质提升金灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 1750,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_metal_g1"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_metal_g2",
+      "displayName": "二阶金灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 2,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_metal",
+      "purpose": "蕴含纯净金行灵气的二阶灵果，坊市偶有流落。需灵植 2 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 70%），亦可取 9–18 枚于丹房炼成 2 颗二阶金灵根精粹。",
+      "baseValueStones": 1000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_metal_g2",
+      "displayName": "二阶金灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 2,
+      "family": "pill.custom.root_affinity.essence_metal",
+      "visualForm": "pill.form.root_metal",
+      "purpose": "以 9–18 枚二阶金灵粹果炼成的灵粹，仅限拥有第 2 阶金灵根者服用。按品质提升金灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 3500,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_metal_g2"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_metal_g3",
+      "displayName": "三阶金灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 3,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_metal",
+      "purpose": "蕴含纯净金行灵气的三阶灵果，坊市偶有流落。需灵植 3 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 49%），亦可取 9–18 枚于丹房炼成 2 颗三阶金灵根精粹。",
+      "baseValueStones": 2000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_metal_g3",
+      "displayName": "三阶金灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 3,
+      "family": "pill.custom.root_affinity.essence_metal",
+      "visualForm": "pill.form.root_metal",
+      "purpose": "以 9–18 枚三阶金灵粹果炼成的灵粹，仅限拥有第 3 阶金灵根者服用。按品质提升金灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 7000,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_metal_g3"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_metal_g4",
+      "displayName": "四阶金灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 4,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_metal",
+      "purpose": "蕴含纯净金行灵气的四阶灵果，坊市偶有流落。需灵植 4 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 34%），亦可取 9–18 枚于丹房炼成 2 颗四阶金灵根精粹。",
+      "baseValueStones": 4000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_metal_g4",
+      "displayName": "四阶金灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 4,
+      "family": "pill.custom.root_affinity.essence_metal",
+      "visualForm": "pill.form.root_metal",
+      "purpose": "以 9–18 枚四阶金灵粹果炼成的灵粹，仅限拥有第 4 阶金灵根者服用。按品质提升金灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 14000,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_metal_g4"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_metal_g5",
+      "displayName": "五阶金灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 5,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_metal",
+      "purpose": "蕴含纯净金行灵气的五阶灵果，坊市偶有流落。需灵植 5 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 24%），亦可取 9–18 枚于丹房炼成 2 颗五阶金灵根精粹。",
+      "baseValueStones": 8000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_metal_g5",
+      "displayName": "五阶金灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 5,
+      "family": "pill.custom.root_affinity.essence_metal",
+      "visualForm": "pill.form.root_metal",
+      "purpose": "以 9–18 枚五阶金灵粹果炼成的灵粹，仅限拥有第 5 阶金灵根者服用。按品质提升金灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 28000,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_metal_g5"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_wood_g1",
+      "displayName": "一阶木灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 1,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_wood",
+      "purpose": "蕴含纯净木行灵气的一阶灵果，坊市偶有流落。可用 2 枚作种栽入自家灵田（基础月产 2–4 枚），亦可取 9–18 枚于丹房炼成 2 颗一阶木灵根精粹。",
+      "baseValueStones": 500
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_wood_g1",
+      "displayName": "一阶木灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 1,
+      "family": "pill.custom.root_affinity.essence_wood",
+      "visualForm": "pill.form.root_wood",
+      "purpose": "以 9–18 枚一阶木灵粹果炼成的灵粹，仅限拥有第 1 阶木灵根者服用。按品质提升木灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 1750,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_wood_g1"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_wood_g2",
+      "displayName": "二阶木灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 2,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_wood",
+      "purpose": "蕴含纯净木行灵气的二阶灵果，坊市偶有流落。需灵植 2 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 70%），亦可取 9–18 枚于丹房炼成 2 颗二阶木灵根精粹。",
+      "baseValueStones": 1000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_wood_g2",
+      "displayName": "二阶木灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 2,
+      "family": "pill.custom.root_affinity.essence_wood",
+      "visualForm": "pill.form.root_wood",
+      "purpose": "以 9–18 枚二阶木灵粹果炼成的灵粹，仅限拥有第 2 阶木灵根者服用。按品质提升木灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 3500,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_wood_g2"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_wood_g3",
+      "displayName": "三阶木灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 3,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_wood",
+      "purpose": "蕴含纯净木行灵气的三阶灵果，坊市偶有流落。需灵植 3 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 49%），亦可取 9–18 枚于丹房炼成 2 颗三阶木灵根精粹。",
+      "baseValueStones": 2000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_wood_g3",
+      "displayName": "三阶木灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 3,
+      "family": "pill.custom.root_affinity.essence_wood",
+      "visualForm": "pill.form.root_wood",
+      "purpose": "以 9–18 枚三阶木灵粹果炼成的灵粹，仅限拥有第 3 阶木灵根者服用。按品质提升木灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 7000,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_wood_g3"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_wood_g4",
+      "displayName": "四阶木灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 4,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_wood",
+      "purpose": "蕴含纯净木行灵气的四阶灵果，坊市偶有流落。需灵植 4 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 34%），亦可取 9–18 枚于丹房炼成 2 颗四阶木灵根精粹。",
+      "baseValueStones": 4000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_wood_g4",
+      "displayName": "四阶木灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 4,
+      "family": "pill.custom.root_affinity.essence_wood",
+      "visualForm": "pill.form.root_wood",
+      "purpose": "以 9–18 枚四阶木灵粹果炼成的灵粹，仅限拥有第 4 阶木灵根者服用。按品质提升木灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 14000,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_wood_g4"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_wood_g5",
+      "displayName": "五阶木灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 5,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_wood",
+      "purpose": "蕴含纯净木行灵气的五阶灵果，坊市偶有流落。需灵植 5 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 24%），亦可取 9–18 枚于丹房炼成 2 颗五阶木灵根精粹。",
+      "baseValueStones": 8000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_wood_g5",
+      "displayName": "五阶木灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 5,
+      "family": "pill.custom.root_affinity.essence_wood",
+      "visualForm": "pill.form.root_wood",
+      "purpose": "以 9–18 枚五阶木灵粹果炼成的灵粹，仅限拥有第 5 阶木灵根者服用。按品质提升木灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 28000,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_wood_g5"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_water_g1",
+      "displayName": "一阶水灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 1,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_water",
+      "purpose": "蕴含纯净水行灵气的一阶灵果，坊市偶有流落。可用 2 枚作种栽入自家灵田（基础月产 2–4 枚），亦可取 9–18 枚于丹房炼成 2 颗一阶水灵根精粹。",
+      "baseValueStones": 500
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_water_g1",
+      "displayName": "一阶水灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 1,
+      "family": "pill.custom.root_affinity.essence_water",
+      "visualForm": "pill.form.root_water",
+      "purpose": "以 9–18 枚一阶水灵粹果炼成的灵粹，仅限拥有第 1 阶水灵根者服用。按品质提升水灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 1750,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_water_g1"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_water_g2",
+      "displayName": "二阶水灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 2,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_water",
+      "purpose": "蕴含纯净水行灵气的二阶灵果，坊市偶有流落。需灵植 2 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 70%），亦可取 9–18 枚于丹房炼成 2 颗二阶水灵根精粹。",
+      "baseValueStones": 1000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_water_g2",
+      "displayName": "二阶水灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 2,
+      "family": "pill.custom.root_affinity.essence_water",
+      "visualForm": "pill.form.root_water",
+      "purpose": "以 9–18 枚二阶水灵粹果炼成的灵粹，仅限拥有第 2 阶水灵根者服用。按品质提升水灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 3500,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_water_g2"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_water_g3",
+      "displayName": "三阶水灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 3,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_water",
+      "purpose": "蕴含纯净水行灵气的三阶灵果，坊市偶有流落。需灵植 3 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 49%），亦可取 9–18 枚于丹房炼成 2 颗三阶水灵根精粹。",
+      "baseValueStones": 2000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_water_g3",
+      "displayName": "三阶水灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 3,
+      "family": "pill.custom.root_affinity.essence_water",
+      "visualForm": "pill.form.root_water",
+      "purpose": "以 9–18 枚三阶水灵粹果炼成的灵粹，仅限拥有第 3 阶水灵根者服用。按品质提升水灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 7000,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_water_g3"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_water_g4",
+      "displayName": "四阶水灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 4,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_water",
+      "purpose": "蕴含纯净水行灵气的四阶灵果，坊市偶有流落。需灵植 4 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 34%），亦可取 9–18 枚于丹房炼成 2 颗四阶水灵根精粹。",
+      "baseValueStones": 4000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_water_g4",
+      "displayName": "四阶水灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 4,
+      "family": "pill.custom.root_affinity.essence_water",
+      "visualForm": "pill.form.root_water",
+      "purpose": "以 9–18 枚四阶水灵粹果炼成的灵粹，仅限拥有第 4 阶水灵根者服用。按品质提升水灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 14000,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_water_g4"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_water_g5",
+      "displayName": "五阶水灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 5,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_water",
+      "purpose": "蕴含纯净水行灵气的五阶灵果，坊市偶有流落。需灵植 5 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 24%），亦可取 9–18 枚于丹房炼成 2 颗五阶水灵根精粹。",
+      "baseValueStones": 8000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_water_g5",
+      "displayName": "五阶水灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 5,
+      "family": "pill.custom.root_affinity.essence_water",
+      "visualForm": "pill.form.root_water",
+      "purpose": "以 9–18 枚五阶水灵粹果炼成的灵粹，仅限拥有第 5 阶水灵根者服用。按品质提升水灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 28000,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_water_g5"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_fire_g1",
+      "displayName": "一阶火灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 1,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_fire",
+      "purpose": "蕴含纯净火行灵气的一阶灵果，坊市偶有流落。可用 2 枚作种栽入自家灵田（基础月产 2–4 枚），亦可取 9–18 枚于丹房炼成 2 颗一阶火灵根精粹。",
+      "baseValueStones": 500
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_fire_g1",
+      "displayName": "一阶火灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 1,
+      "family": "pill.custom.root_affinity.essence_fire",
+      "visualForm": "pill.form.root_fire",
+      "purpose": "以 9–18 枚一阶火灵粹果炼成的灵粹，仅限拥有第 1 阶火灵根者服用。按品质提升火灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 1750,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_fire_g1"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_fire_g2",
+      "displayName": "二阶火灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 2,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_fire",
+      "purpose": "蕴含纯净火行灵气的二阶灵果，坊市偶有流落。需灵植 2 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 70%），亦可取 9–18 枚于丹房炼成 2 颗二阶火灵根精粹。",
+      "baseValueStones": 1000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_fire_g2",
+      "displayName": "二阶火灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 2,
+      "family": "pill.custom.root_affinity.essence_fire",
+      "visualForm": "pill.form.root_fire",
+      "purpose": "以 9–18 枚二阶火灵粹果炼成的灵粹，仅限拥有第 2 阶火灵根者服用。按品质提升火灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 3500,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_fire_g2"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_fire_g3",
+      "displayName": "三阶火灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 3,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_fire",
+      "purpose": "蕴含纯净火行灵气的三阶灵果，坊市偶有流落。需灵植 3 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 49%），亦可取 9–18 枚于丹房炼成 2 颗三阶火灵根精粹。",
+      "baseValueStones": 2000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_fire_g3",
+      "displayName": "三阶火灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 3,
+      "family": "pill.custom.root_affinity.essence_fire",
+      "visualForm": "pill.form.root_fire",
+      "purpose": "以 9–18 枚三阶火灵粹果炼成的灵粹，仅限拥有第 3 阶火灵根者服用。按品质提升火灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 7000,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_fire_g3"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_fire_g4",
+      "displayName": "四阶火灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 4,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_fire",
+      "purpose": "蕴含纯净火行灵气的四阶灵果，坊市偶有流落。需灵植 4 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 34%），亦可取 9–18 枚于丹房炼成 2 颗四阶火灵根精粹。",
+      "baseValueStones": 4000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_fire_g4",
+      "displayName": "四阶火灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 4,
+      "family": "pill.custom.root_affinity.essence_fire",
+      "visualForm": "pill.form.root_fire",
+      "purpose": "以 9–18 枚四阶火灵粹果炼成的灵粹，仅限拥有第 4 阶火灵根者服用。按品质提升火灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 14000,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_fire_g4"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_fire_g5",
+      "displayName": "五阶火灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 5,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_fire",
+      "purpose": "蕴含纯净火行灵气的五阶灵果，坊市偶有流落。需灵植 5 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 24%），亦可取 9–18 枚于丹房炼成 2 颗五阶火灵根精粹。",
+      "baseValueStones": 8000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_fire_g5",
+      "displayName": "五阶火灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 5,
+      "family": "pill.custom.root_affinity.essence_fire",
+      "visualForm": "pill.form.root_fire",
+      "purpose": "以 9–18 枚五阶火灵粹果炼成的灵粹，仅限拥有第 5 阶火灵根者服用。按品质提升火灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 28000,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_fire_g5"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_earth_g1",
+      "displayName": "一阶土灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 1,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_earth",
+      "purpose": "蕴含纯净土行灵气的一阶灵果，坊市偶有流落。可用 2 枚作种栽入自家灵田（基础月产 2–4 枚），亦可取 9–18 枚于丹房炼成 2 颗一阶土灵根精粹。",
+      "baseValueStones": 500
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_earth_g1",
+      "displayName": "一阶土灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 1,
+      "family": "pill.custom.root_affinity.essence_earth",
+      "visualForm": "pill.form.root_earth",
+      "purpose": "以 9–18 枚一阶土灵粹果炼成的灵粹，仅限拥有第 1 阶土灵根者服用。按品质提升土灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 1750,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_earth_g1"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_earth_g2",
+      "displayName": "二阶土灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 2,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_earth",
+      "purpose": "蕴含纯净土行灵气的二阶灵果，坊市偶有流落。需灵植 2 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 70%），亦可取 9–18 枚于丹房炼成 2 颗二阶土灵根精粹。",
+      "baseValueStones": 1000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_earth_g2",
+      "displayName": "二阶土灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 2,
+      "family": "pill.custom.root_affinity.essence_earth",
+      "visualForm": "pill.form.root_earth",
+      "purpose": "以 9–18 枚二阶土灵粹果炼成的灵粹，仅限拥有第 2 阶土灵根者服用。按品质提升土灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 3500,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_earth_g2"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_earth_g3",
+      "displayName": "三阶土灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 3,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_earth",
+      "purpose": "蕴含纯净土行灵气的三阶灵果，坊市偶有流落。需灵植 3 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 49%），亦可取 9–18 枚于丹房炼成 2 颗三阶土灵根精粹。",
+      "baseValueStones": 2000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_earth_g3",
+      "displayName": "三阶土灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 3,
+      "family": "pill.custom.root_affinity.essence_earth",
+      "visualForm": "pill.form.root_earth",
+      "purpose": "以 9–18 枚三阶土灵粹果炼成的灵粹，仅限拥有第 3 阶土灵根者服用。按品质提升土灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 7000,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_earth_g3"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_earth_g4",
+      "displayName": "四阶土灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 4,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_earth",
+      "purpose": "蕴含纯净土行灵气的四阶灵果，坊市偶有流落。需灵植 4 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 34%），亦可取 9–18 枚于丹房炼成 2 颗四阶土灵根精粹。",
+      "baseValueStones": 4000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_earth_g4",
+      "displayName": "四阶土灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 4,
+      "family": "pill.custom.root_affinity.essence_earth",
+      "visualForm": "pill.form.root_earth",
+      "purpose": "以 9–18 枚四阶土灵粹果炼成的灵粹，仅限拥有第 4 阶土灵根者服用。按品质提升土灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 14000,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_earth_g4"
+        ]
+      }
+    },
+    {
+      "id": "item.custom.root_affinity.essence_fruit_earth_g5",
+      "displayName": "五阶土灵粹果",
+      "category": "herb",
+      "subcategory": "herb.flower",
+      "rarity": "rare",
+      "tier": 5,
+      "gatherAptitude": "灵植",
+      "visualForm": "herb.form.mother_fruit_earth",
+      "purpose": "蕴含纯净土行灵气的五阶灵果，坊市偶有流落。需灵植 5 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 24%），亦可取 9–18 枚于丹房炼成 2 颗五阶土灵根精粹。",
+      "baseValueStones": 8000
+    },
+    {
+      "id": "item.custom.root_affinity.root_essence_earth_g5",
+      "displayName": "五阶土灵根精粹",
+      "category": "pill",
+      "subcategory": "pill.enhance",
+      "tier": 5,
+      "family": "pill.custom.root_affinity.essence_earth",
+      "visualForm": "pill.form.root_earth",
+      "purpose": "以 9–18 枚五阶土灵粹果炼成的灵粹，仅限拥有第 5 阶土灵根者服用。按品质提升土灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。",
+      "baseValueStones": 28000,
+      "use": {
+        "mode": "consume",
+        "consumeQuantity": 1,
+        "targetKind": "self",
+        "effectIds": [
+          "effect.custom.root_affinity.essence_earth_g5"
+        ]
+      }
+    }
+  ]
+}

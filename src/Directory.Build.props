@@ -1,0 +1,3 @@
+<!-- Isolate mod build from any parent Directory.Build.props -->
+<Project>
+</Project>

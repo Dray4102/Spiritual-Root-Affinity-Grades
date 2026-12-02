@@ -1,0 +1,415 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "mod.custom.root_affinity.name"
+msgstr "Spiritual Root Affinity & Grades"
+
+msgid "mod.custom.root_affinity.description"
+msgstr "Overhauls Qi cultivation with per-root Grades (1-5), split birth affinity, purity-driven multi-root turbidity, vanilla Body/Spirit speed, weighted +1 to +3 minor breakthrough affinity, +2 per mastered elemental cultivation technique layer, and plantable Elemental Essence Fruits & Root Essences."
+
+msgid "金灵根精粹"
+msgstr "Metal Root Essence"
+
+msgid "金灵粹果"
+msgstr "Metal Essence Fruit"
+
+msgid "一阶金灵粹果"
+msgstr "Grade 1 Metal Essence Fruit"
+
+msgid "蕴含纯净金行灵气的一阶灵果，坊市偶有流落。可用 2 枚作种栽入自家灵田（基础月产 2–4 枚），亦可取 9–18 枚于丹房炼成 2 颗一阶金灵根精粹。"
+msgstr "A Grade 1 fruit infused with pure Metal Qi, rarely found in city markets. Plant 2 in a home Spirit Field (base yield 2-4/month), or brew 9-18 in an Alchemy Furnace into 2 Grade 1 Metal Root Essences."
+
+msgid "一阶金灵根精粹"
+msgstr "Grade 1 Metal Root Essence"
+
+msgid "以 9–18 枚一阶金灵粹果炼成的灵粹，仅限拥有第 1 阶金灵根者服用。按品质提升金灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 1 Metal Essence Fruits. Requires a Grade 1 Metal Spiritual Root to consume. Raises Metal Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 1 阶金灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 1 Metal Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "二阶金灵粹果"
+msgstr "Grade 2 Metal Essence Fruit"
+
+msgid "蕴含纯净金行灵气的二阶灵果，坊市偶有流落。需灵植 2 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 70%），亦可取 9–18 枚于丹房炼成 2 颗二阶金灵根精粹。"
+msgstr "A Grade 2 fruit infused with pure Metal Qi, rarely found in city markets. Requires Herbalism Tier 2 to plant 2 in a home Spirit Field (70% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 2 Metal Root Essences."
+
+msgid "二阶金灵根精粹"
+msgstr "Grade 2 Metal Root Essence"
+
+msgid "以 9–18 枚二阶金灵粹果炼成的灵粹，仅限拥有第 2 阶金灵根者服用。按品质提升金灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 2 Metal Essence Fruits. Requires a Grade 2 Metal Spiritual Root to consume. Raises Metal Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 2 阶金灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 2 Metal Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "三阶金灵粹果"
+msgstr "Grade 3 Metal Essence Fruit"
+
+msgid "蕴含纯净金行灵气的三阶灵果，坊市偶有流落。需灵植 3 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 49%），亦可取 9–18 枚于丹房炼成 2 颗三阶金灵根精粹。"
+msgstr "A Grade 3 fruit infused with pure Metal Qi, rarely found in city markets. Requires Herbalism Tier 3 to plant 2 in a home Spirit Field (49% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 3 Metal Root Essences."
+
+msgid "三阶金灵根精粹"
+msgstr "Grade 3 Metal Root Essence"
+
+msgid "以 9–18 枚三阶金灵粹果炼成的灵粹，仅限拥有第 3 阶金灵根者服用。按品质提升金灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 3 Metal Essence Fruits. Requires a Grade 3 Metal Spiritual Root to consume. Raises Metal Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 3 阶金灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 3 Metal Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "四阶金灵粹果"
+msgstr "Grade 4 Metal Essence Fruit"
+
+msgid "蕴含纯净金行灵气的四阶灵果，坊市偶有流落。需灵植 4 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 34%），亦可取 9–18 枚于丹房炼成 2 颗四阶金灵根精粹。"
+msgstr "A Grade 4 fruit infused with pure Metal Qi, rarely found in city markets. Requires Herbalism Tier 4 to plant 2 in a home Spirit Field (34% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 4 Metal Root Essences."
+
+msgid "四阶金灵根精粹"
+msgstr "Grade 4 Metal Root Essence"
+
+msgid "以 9–18 枚四阶金灵粹果炼成的灵粹，仅限拥有第 4 阶金灵根者服用。按品质提升金灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 4 Metal Essence Fruits. Requires a Grade 4 Metal Spiritual Root to consume. Raises Metal Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 4 阶金灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 4 Metal Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "五阶金灵粹果"
+msgstr "Grade 5 Metal Essence Fruit"
+
+msgid "蕴含纯净金行灵气的五阶灵果，坊市偶有流落。需灵植 5 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 24%），亦可取 9–18 枚于丹房炼成 2 颗五阶金灵根精粹。"
+msgstr "A Grade 5 fruit infused with pure Metal Qi, rarely found in city markets. Requires Herbalism Tier 5 to plant 2 in a home Spirit Field (24% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 5 Metal Root Essences."
+
+msgid "五阶金灵根精粹"
+msgstr "Grade 5 Metal Root Essence"
+
+msgid "以 9–18 枚五阶金灵粹果炼成的灵粹，仅限拥有第 5 阶金灵根者服用。按品质提升金灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 5 Metal Essence Fruits. Requires a Grade 5 Metal Spiritual Root to consume. Raises Metal Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 5 阶金灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 5 Metal Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "木灵根精粹"
+msgstr "Wood Root Essence"
+
+msgid "木灵粹果"
+msgstr "Wood Essence Fruit"
+
+msgid "一阶木灵粹果"
+msgstr "Grade 1 Wood Essence Fruit"
+
+msgid "蕴含纯净木行灵气的一阶灵果，坊市偶有流落。可用 2 枚作种栽入自家灵田（基础月产 2–4 枚），亦可取 9–18 枚于丹房炼成 2 颗一阶木灵根精粹。"
+msgstr "A Grade 1 fruit infused with pure Wood Qi, rarely found in city markets. Plant 2 in a home Spirit Field (base yield 2-4/month), or brew 9-18 in an Alchemy Furnace into 2 Grade 1 Wood Root Essences."
+
+msgid "一阶木灵根精粹"
+msgstr "Grade 1 Wood Root Essence"
+
+msgid "以 9–18 枚一阶木灵粹果炼成的灵粹，仅限拥有第 1 阶木灵根者服用。按品质提升木灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 1 Wood Essence Fruits. Requires a Grade 1 Wood Spiritual Root to consume. Raises Wood Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 1 阶木灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 1 Wood Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "二阶木灵粹果"
+msgstr "Grade 2 Wood Essence Fruit"
+
+msgid "蕴含纯净木行灵气的二阶灵果，坊市偶有流落。需灵植 2 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 70%），亦可取 9–18 枚于丹房炼成 2 颗二阶木灵根精粹。"
+msgstr "A Grade 2 fruit infused with pure Wood Qi, rarely found in city markets. Requires Herbalism Tier 2 to plant 2 in a home Spirit Field (70% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 2 Wood Root Essences."
+
+msgid "二阶木灵根精粹"
+msgstr "Grade 2 Wood Root Essence"
+
+msgid "以 9–18 枚二阶木灵粹果炼成的灵粹，仅限拥有第 2 阶木灵根者服用。按品质提升木灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 2 Wood Essence Fruits. Requires a Grade 2 Wood Spiritual Root to consume. Raises Wood Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 2 阶木灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 2 Wood Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "三阶木灵粹果"
+msgstr "Grade 3 Wood Essence Fruit"
+
+msgid "蕴含纯净木行灵气的三阶灵果，坊市偶有流落。需灵植 3 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 49%），亦可取 9–18 枚于丹房炼成 2 颗三阶木灵根精粹。"
+msgstr "A Grade 3 fruit infused with pure Wood Qi, rarely found in city markets. Requires Herbalism Tier 3 to plant 2 in a home Spirit Field (49% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 3 Wood Root Essences."
+
+msgid "三阶木灵根精粹"
+msgstr "Grade 3 Wood Root Essence"
+
+msgid "以 9–18 枚三阶木灵粹果炼成的灵粹，仅限拥有第 3 阶木灵根者服用。按品质提升木灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 3 Wood Essence Fruits. Requires a Grade 3 Wood Spiritual Root to consume. Raises Wood Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 3 阶木灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 3 Wood Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "四阶木灵粹果"
+msgstr "Grade 4 Wood Essence Fruit"
+
+msgid "蕴含纯净木行灵气的四阶灵果，坊市偶有流落。需灵植 4 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 34%），亦可取 9–18 枚于丹房炼成 2 颗四阶木灵根精粹。"
+msgstr "A Grade 4 fruit infused with pure Wood Qi, rarely found in city markets. Requires Herbalism Tier 4 to plant 2 in a home Spirit Field (34% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 4 Wood Root Essences."
+
+msgid "四阶木灵根精粹"
+msgstr "Grade 4 Wood Root Essence"
+
+msgid "以 9–18 枚四阶木灵粹果炼成的灵粹，仅限拥有第 4 阶木灵根者服用。按品质提升木灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 4 Wood Essence Fruits. Requires a Grade 4 Wood Spiritual Root to consume. Raises Wood Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 4 阶木灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 4 Wood Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "五阶木灵粹果"
+msgstr "Grade 5 Wood Essence Fruit"
+
+msgid "蕴含纯净木行灵气的五阶灵果，坊市偶有流落。需灵植 5 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 24%），亦可取 9–18 枚于丹房炼成 2 颗五阶木灵根精粹。"
+msgstr "A Grade 5 fruit infused with pure Wood Qi, rarely found in city markets. Requires Herbalism Tier 5 to plant 2 in a home Spirit Field (24% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 5 Wood Root Essences."
+
+msgid "五阶木灵根精粹"
+msgstr "Grade 5 Wood Root Essence"
+
+msgid "以 9–18 枚五阶木灵粹果炼成的灵粹，仅限拥有第 5 阶木灵根者服用。按品质提升木灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 5 Wood Essence Fruits. Requires a Grade 5 Wood Spiritual Root to consume. Raises Wood Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 5 阶木灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 5 Wood Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "水灵根精粹"
+msgstr "Water Root Essence"
+
+msgid "水灵粹果"
+msgstr "Water Essence Fruit"
+
+msgid "一阶水灵粹果"
+msgstr "Grade 1 Water Essence Fruit"
+
+msgid "蕴含纯净水行灵气的一阶灵果，坊市偶有流落。可用 2 枚作种栽入自家灵田（基础月产 2–4 枚），亦可取 9–18 枚于丹房炼成 2 颗一阶水灵根精粹。"
+msgstr "A Grade 1 fruit infused with pure Water Qi, rarely found in city markets. Plant 2 in a home Spirit Field (base yield 2-4/month), or brew 9-18 in an Alchemy Furnace into 2 Grade 1 Water Root Essences."
+
+msgid "一阶水灵根精粹"
+msgstr "Grade 1 Water Root Essence"
+
+msgid "以 9–18 枚一阶水灵粹果炼成的灵粹，仅限拥有第 1 阶水灵根者服用。按品质提升水灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 1 Water Essence Fruits. Requires a Grade 1 Water Spiritual Root to consume. Raises Water Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 1 阶水灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 1 Water Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "二阶水灵粹果"
+msgstr "Grade 2 Water Essence Fruit"
+
+msgid "蕴含纯净水行灵气的二阶灵果，坊市偶有流落。需灵植 2 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 70%），亦可取 9–18 枚于丹房炼成 2 颗二阶水灵根精粹。"
+msgstr "A Grade 2 fruit infused with pure Water Qi, rarely found in city markets. Requires Herbalism Tier 2 to plant 2 in a home Spirit Field (70% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 2 Water Root Essences."
+
+msgid "二阶水灵根精粹"
+msgstr "Grade 2 Water Root Essence"
+
+msgid "以 9–18 枚二阶水灵粹果炼成的灵粹，仅限拥有第 2 阶水灵根者服用。按品质提升水灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 2 Water Essence Fruits. Requires a Grade 2 Water Spiritual Root to consume. Raises Water Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 2 阶水灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 2 Water Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "三阶水灵粹果"
+msgstr "Grade 3 Water Essence Fruit"
+
+msgid "蕴含纯净水行灵气的三阶灵果，坊市偶有流落。需灵植 3 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 49%），亦可取 9–18 枚于丹房炼成 2 颗三阶水灵根精粹。"
+msgstr "A Grade 3 fruit infused with pure Water Qi, rarely found in city markets. Requires Herbalism Tier 3 to plant 2 in a home Spirit Field (49% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 3 Water Root Essences."
+
+msgid "三阶水灵根精粹"
+msgstr "Grade 3 Water Root Essence"
+
+msgid "以 9–18 枚三阶水灵粹果炼成的灵粹，仅限拥有第 3 阶水灵根者服用。按品质提升水灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 3 Water Essence Fruits. Requires a Grade 3 Water Spiritual Root to consume. Raises Water Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 3 阶水灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 3 Water Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "四阶水灵粹果"
+msgstr "Grade 4 Water Essence Fruit"
+
+msgid "蕴含纯净水行灵气的四阶灵果，坊市偶有流落。需灵植 4 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 34%），亦可取 9–18 枚于丹房炼成 2 颗四阶水灵根精粹。"
+msgstr "A Grade 4 fruit infused with pure Water Qi, rarely found in city markets. Requires Herbalism Tier 4 to plant 2 in a home Spirit Field (34% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 4 Water Root Essences."
+
+msgid "四阶水灵根精粹"
+msgstr "Grade 4 Water Root Essence"
+
+msgid "以 9–18 枚四阶水灵粹果炼成的灵粹，仅限拥有第 4 阶水灵根者服用。按品质提升水灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 4 Water Essence Fruits. Requires a Grade 4 Water Spiritual Root to consume. Raises Water Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 4 阶水灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 4 Water Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "五阶水灵粹果"
+msgstr "Grade 5 Water Essence Fruit"
+
+msgid "蕴含纯净水行灵气的五阶灵果，坊市偶有流落。需灵植 5 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 24%），亦可取 9–18 枚于丹房炼成 2 颗五阶水灵根精粹。"
+msgstr "A Grade 5 fruit infused with pure Water Qi, rarely found in city markets. Requires Herbalism Tier 5 to plant 2 in a home Spirit Field (24% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 5 Water Root Essences."
+
+msgid "五阶水灵根精粹"
+msgstr "Grade 5 Water Root Essence"
+
+msgid "以 9–18 枚五阶水灵粹果炼成的灵粹，仅限拥有第 5 阶水灵根者服用。按品质提升水灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 5 Water Essence Fruits. Requires a Grade 5 Water Spiritual Root to consume. Raises Water Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 5 阶水灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 5 Water Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "火灵根精粹"
+msgstr "Fire Root Essence"
+
+msgid "火灵粹果"
+msgstr "Fire Essence Fruit"
+
+msgid "一阶火灵粹果"
+msgstr "Grade 1 Fire Essence Fruit"
+
+msgid "蕴含纯净火行灵气的一阶灵果，坊市偶有流落。可用 2 枚作种栽入自家灵田（基础月产 2–4 枚），亦可取 9–18 枚于丹房炼成 2 颗一阶火灵根精粹。"
+msgstr "A Grade 1 fruit infused with pure Fire Qi, rarely found in city markets. Plant 2 in a home Spirit Field (base yield 2-4/month), or brew 9-18 in an Alchemy Furnace into 2 Grade 1 Fire Root Essences."
+
+msgid "一阶火灵根精粹"
+msgstr "Grade 1 Fire Root Essence"
+
+msgid "以 9–18 枚一阶火灵粹果炼成的灵粹，仅限拥有第 1 阶火灵根者服用。按品质提升火灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 1 Fire Essence Fruits. Requires a Grade 1 Fire Spiritual Root to consume. Raises Fire Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 1 阶火灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 1 Fire Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "二阶火灵粹果"
+msgstr "Grade 2 Fire Essence Fruit"
+
+msgid "蕴含纯净火行灵气的二阶灵果，坊市偶有流落。需灵植 2 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 70%），亦可取 9–18 枚于丹房炼成 2 颗二阶火灵根精粹。"
+msgstr "A Grade 2 fruit infused with pure Fire Qi, rarely found in city markets. Requires Herbalism Tier 2 to plant 2 in a home Spirit Field (70% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 2 Fire Root Essences."
+
+msgid "二阶火灵根精粹"
+msgstr "Grade 2 Fire Root Essence"
+
+msgid "以 9–18 枚二阶火灵粹果炼成的灵粹，仅限拥有第 2 阶火灵根者服用。按品质提升火灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 2 Fire Essence Fruits. Requires a Grade 2 Fire Spiritual Root to consume. Raises Fire Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 2 阶火灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 2 Fire Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "三阶火灵粹果"
+msgstr "Grade 3 Fire Essence Fruit"
+
+msgid "蕴含纯净火行灵气的三阶灵果，坊市偶有流落。需灵植 3 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 49%），亦可取 9–18 枚于丹房炼成 2 颗三阶火灵根精粹。"
+msgstr "A Grade 3 fruit infused with pure Fire Qi, rarely found in city markets. Requires Herbalism Tier 3 to plant 2 in a home Spirit Field (49% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 3 Fire Root Essences."
+
+msgid "三阶火灵根精粹"
+msgstr "Grade 3 Fire Root Essence"
+
+msgid "以 9–18 枚三阶火灵粹果炼成的灵粹，仅限拥有第 3 阶火灵根者服用。按品质提升火灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 3 Fire Essence Fruits. Requires a Grade 3 Fire Spiritual Root to consume. Raises Fire Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 3 阶火灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 3 Fire Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "四阶火灵粹果"
+msgstr "Grade 4 Fire Essence Fruit"
+
+msgid "蕴含纯净火行灵气的四阶灵果，坊市偶有流落。需灵植 4 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 34%），亦可取 9–18 枚于丹房炼成 2 颗四阶火灵根精粹。"
+msgstr "A Grade 4 fruit infused with pure Fire Qi, rarely found in city markets. Requires Herbalism Tier 4 to plant 2 in a home Spirit Field (34% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 4 Fire Root Essences."
+
+msgid "四阶火灵根精粹"
+msgstr "Grade 4 Fire Root Essence"
+
+msgid "以 9–18 枚四阶火灵粹果炼成的灵粹，仅限拥有第 4 阶火灵根者服用。按品质提升火灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 4 Fire Essence Fruits. Requires a Grade 4 Fire Spiritual Root to consume. Raises Fire Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 4 阶火灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 4 Fire Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "五阶火灵粹果"
+msgstr "Grade 5 Fire Essence Fruit"
+
+msgid "蕴含纯净火行灵气的五阶灵果，坊市偶有流落。需灵植 5 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 24%），亦可取 9–18 枚于丹房炼成 2 颗五阶火灵根精粹。"
+msgstr "A Grade 5 fruit infused with pure Fire Qi, rarely found in city markets. Requires Herbalism Tier 5 to plant 2 in a home Spirit Field (24% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 5 Fire Root Essences."
+
+msgid "五阶火灵根精粹"
+msgstr "Grade 5 Fire Root Essence"
+
+msgid "以 9–18 枚五阶火灵粹果炼成的灵粹，仅限拥有第 5 阶火灵根者服用。按品质提升火灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 5 Fire Essence Fruits. Requires a Grade 5 Fire Spiritual Root to consume. Raises Fire Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 5 阶火灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 5 Fire Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "土灵根精粹"
+msgstr "Earth Root Essence"
+
+msgid "土灵粹果"
+msgstr "Earth Essence Fruit"
+
+msgid "一阶土灵粹果"
+msgstr "Grade 1 Earth Essence Fruit"
+
+msgid "蕴含纯净土行灵气的一阶灵果，坊市偶有流落。可用 2 枚作种栽入自家灵田（基础月产 2–4 枚），亦可取 9–18 枚于丹房炼成 2 颗一阶土灵根精粹。"
+msgstr "A Grade 1 fruit infused with pure Earth Qi, rarely found in city markets. Plant 2 in a home Spirit Field (base yield 2-4/month), or brew 9-18 in an Alchemy Furnace into 2 Grade 1 Earth Root Essences."
+
+msgid "一阶土灵根精粹"
+msgstr "Grade 1 Earth Root Essence"
+
+msgid "以 9–18 枚一阶土灵粹果炼成的灵粹，仅限拥有第 1 阶土灵根者服用。按品质提升土灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 1 Earth Essence Fruits. Requires a Grade 1 Earth Spiritual Root to consume. Raises Earth Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 1 阶土灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 1 Earth Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "二阶土灵粹果"
+msgstr "Grade 2 Earth Essence Fruit"
+
+msgid "蕴含纯净土行灵气的二阶灵果，坊市偶有流落。需灵植 2 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 70%），亦可取 9–18 枚于丹房炼成 2 颗二阶土灵根精粹。"
+msgstr "A Grade 2 fruit infused with pure Earth Qi, rarely found in city markets. Requires Herbalism Tier 2 to plant 2 in a home Spirit Field (70% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 2 Earth Root Essences."
+
+msgid "二阶土灵根精粹"
+msgstr "Grade 2 Earth Root Essence"
+
+msgid "以 9–18 枚二阶土灵粹果炼成的灵粹，仅限拥有第 2 阶土灵根者服用。按品质提升土灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 2 Earth Essence Fruits. Requires a Grade 2 Earth Spiritual Root to consume. Raises Earth Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 2 阶土灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 2 Earth Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "三阶土灵粹果"
+msgstr "Grade 3 Earth Essence Fruit"
+
+msgid "蕴含纯净土行灵气的三阶灵果，坊市偶有流落。需灵植 3 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 49%），亦可取 9–18 枚于丹房炼成 2 颗三阶土灵根精粹。"
+msgstr "A Grade 3 fruit infused with pure Earth Qi, rarely found in city markets. Requires Herbalism Tier 3 to plant 2 in a home Spirit Field (49% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 3 Earth Root Essences."
+
+msgid "三阶土灵根精粹"
+msgstr "Grade 3 Earth Root Essence"
+
+msgid "以 9–18 枚三阶土灵粹果炼成的灵粹，仅限拥有第 3 阶土灵根者服用。按品质提升土灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 3 Earth Essence Fruits. Requires a Grade 3 Earth Spiritual Root to consume. Raises Earth Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 3 阶土灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 3 Earth Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "四阶土灵粹果"
+msgstr "Grade 4 Earth Essence Fruit"
+
+msgid "蕴含纯净土行灵气的四阶灵果，坊市偶有流落。需灵植 4 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 34%），亦可取 9–18 枚于丹房炼成 2 颗四阶土灵根精粹。"
+msgstr "A Grade 4 fruit infused with pure Earth Qi, rarely found in city markets. Requires Herbalism Tier 4 to plant 2 in a home Spirit Field (34% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 4 Earth Root Essences."
+
+msgid "四阶土灵根精粹"
+msgstr "Grade 4 Earth Root Essence"
+
+msgid "以 9–18 枚四阶土灵粹果炼成的灵粹，仅限拥有第 4 阶土灵根者服用。按品质提升土灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 4 Earth Essence Fruits. Requires a Grade 4 Earth Spiritual Root to consume. Raises Earth Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 4 阶土灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 4 Earth Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"
+
+msgid "五阶土灵粹果"
+msgstr "Grade 5 Earth Essence Fruit"
+
+msgid "蕴含纯净土行灵气的五阶灵果，坊市偶有流落。需灵植 5 品方可用 2 枚作种栽入自家灵田（生长速率约为一阶的 24%），亦可取 9–18 枚于丹房炼成 2 颗五阶土灵根精粹。"
+msgstr "A Grade 5 fruit infused with pure Earth Qi, rarely found in city markets. Requires Herbalism Tier 5 to plant 2 in a home Spirit Field (24% of Grade 1 growth rate), or brew 9-18 in an Alchemy Furnace into 2 Grade 5 Earth Root Essences."
+
+msgid "五阶土灵根精粹"
+msgstr "Grade 5 Earth Root Essence"
+
+msgid "以 9–18 枚五阶土灵粹果炼成的灵粹，仅限拥有第 5 阶土灵根者服用。按品质提升土灵根亲和度：下阶 +2～3 / 中阶 +3～4 / 上阶 +4～5 / 顶阶 +5～6；亲和度超过 100 时效果减半（+1 / +1～2 / +2～3 / +3），最高 150。"
+msgstr "Refined from 9-18 Grade 5 Earth Essence Fruits. Requires a Grade 5 Earth Spiritual Root to consume. Raises Earth Affinity by quality: Lesser +2-3 / Mid +3-4 / High +4-5 / Peak +5-6 (halved above 100 Affinity: +1 / +1-2 / +2-3 / +3, max 150)."
+
+msgid "提升第 5 阶土灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）"
+msgstr "Raises Grade 5 Earth Root Affinity: +2-3 / +3-4 / +4-5 / +5-6 by quality (halved above 100, max 150)"

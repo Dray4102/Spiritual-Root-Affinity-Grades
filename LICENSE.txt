@@ -1,0 +1,43 @@
+Copyright (c) 2026 Drayzoak (https://github.com/Drayzoak)
+Original Repository: https://github.com/Drayzoak/<repo-name>
+
+MOD ATTRIBUTION LICENSE — USE & MODIFICATION PERMITTED WITH CREDIT
+
+This mod ("Spiritual Root Affinity & Grades" / custom.root_affinity) and its
+associated source code, compiled binaries, content data, configurations,
+localization files, and documentation remain the intellectual property of
+Drayzoak ("the Original Author").
+
+1. PERMITTED USES
+Anyone is granted a free, non-exclusive license to:
+  (a) Play & Configure: Download, install, configure, and use this mod in
+      Guixu Mortal Realm (归墟行).
+  (b) Edit & Build Upon: Fork, edit, modify, adapt, translate, or create
+      derivative, compatibility, or add-on mods based on this mod, and publish
+      those modified versions or add-ons.
+
+2. MANDATORY CREDIT & REPOSITORY ATTRIBUTION
+Any public fork, edited version, derivative mod, modpack, or add-on that uses
+code, data, or files from this mod MUST satisfy all of the following:
+  (a) Credit the Author: Clearly credit Drayzoak as the original author in
+      your repository README, mod description, and release page.
+  (b) Mention & Link This Repository: Include a visible link back to the
+      original repository (https://github.com/Drayzoak/<repo-name>) and
+      https://github.com/Drayzoak in your repository and mod listing.
+  (c) Preserve Copyright & License: Keep this copyright notice and LICENSE
+      file intact in any redistributed or modified copy.
+  (d) Mark Changes: State clearly that your version has been modified so it is
+      not misrepresented as an official release by Drayzoak.
+
+3. RESTRICTIONS
+Without prior written permission from Drayzoak, you may NOT:
+  (a) Re-upload or redistribute this mod (or edited versions of it) without
+      proper credit and a link to this repository;
+  (b) Claim original authorship of this mod; or
+  (c) Sell this mod, place it behind a paywall, or use it commercially.
+
+4. DISCLAIMER
+THIS MOD IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE ORIGINAL AUTHOR BE LIABLE FOR ANY CLAIM,
+DAMAGES, SAVE CORRUPTION, OR OTHER LIABILITY ARISING FROM THE USE OR
+MODIFICATION OF THIS MOD.

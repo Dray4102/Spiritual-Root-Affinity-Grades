@@ -1,0 +1,10 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_CN\n"
+
+msgid "mod.custom.root_affinity.name"
+msgstr "灵根亲和与品阶"
+
+msgid "mod.custom.root_affinity.description"
+msgstr "重构炼气灵根吸收、亲和度（5–150）、五阶品阶与多灵根混浊度；炼体/炼神沿用原版修炼速度；小境界突破按权重 +1～3 亲和；新增五行灵粹果（坊市稀缺、灵田可种，一品月产2–4、高品更缓）与五行灵根精粹（9–18果炼2颗，按品质增亲和，满100减半）；五行修炼功法每练成一层为对应灵根 +2 亲和。"

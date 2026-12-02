@@ -1,0 +1,154 @@
+{
+  "effects": [
+    {
+      "id": "effect.custom.root_affinity.essence_metal_g1",
+      "displayName": "提升第 1 阶金灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.metal"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_metal_g2",
+      "displayName": "提升第 2 阶金灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.metal"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_metal_g3",
+      "displayName": "提升第 3 阶金灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.metal"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_metal_g4",
+      "displayName": "提升第 4 阶金灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.metal"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_metal_g5",
+      "displayName": "提升第 5 阶金灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.metal"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_wood_g1",
+      "displayName": "提升第 1 阶木灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.wood"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_wood_g2",
+      "displayName": "提升第 2 阶木灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.wood"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_wood_g3",
+      "displayName": "提升第 3 阶木灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.wood"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_wood_g4",
+      "displayName": "提升第 4 阶木灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.wood"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_wood_g5",
+      "displayName": "提升第 5 阶木灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.wood"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_water_g1",
+      "displayName": "提升第 1 阶水灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.water"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_water_g2",
+      "displayName": "提升第 2 阶水灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.water"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_water_g3",
+      "displayName": "提升第 3 阶水灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.water"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_water_g4",
+      "displayName": "提升第 4 阶水灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.water"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_water_g5",
+      "displayName": "提升第 5 阶水灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.water"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_fire_g1",
+      "displayName": "提升第 1 阶火灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.fire"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_fire_g2",
+      "displayName": "提升第 2 阶火灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.fire"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_fire_g3",
+      "displayName": "提升第 3 阶火灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.fire"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_fire_g4",
+      "displayName": "提升第 4 阶火灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.fire"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_fire_g5",
+      "displayName": "提升第 5 阶火灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.fire"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_earth_g1",
+      "displayName": "提升第 1 阶土灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.earth"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_earth_g2",
+      "displayName": "提升第 2 阶土灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.earth"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_earth_g3",
+      "displayName": "提升第 3 阶土灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.earth"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_earth_g4",
+      "displayName": "提升第 4 阶土灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.earth"
+    },
+    {
+      "id": "effect.custom.root_affinity.essence_earth_g5",
+      "displayName": "提升第 5 阶土灵根亲和度：下/中/上/顶阶 +2～3 / +3～4 / +4～5 / +5～6（亲和 >100 减半，最高 150）",
+      "kind": "spirit_root_grant",
+      "rootId": "root.earth"
+    }
+  ]
+}

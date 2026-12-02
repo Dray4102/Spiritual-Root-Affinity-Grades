@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>custom.root_affinity</AssemblyName>
+    <RootNamespace>Custom.RootAffinity</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+
+    <!-- Game assembly directory: override via -p:GameBin="..." or GUIXU_GAME_BIN env var if installed elsewhere -->
+    <GameBin Condition="'$(GameBin)' == '' and '$(GUIXU_GAME_BIN)' != ''">$(GUIXU_GAME_BIN)</GameBin>
+    <GameBin Condition="'$(GameBin)' == ''">D:\GuixuMortalRealm.v0.14.2.ZeiRexaGames.com (2)\data_Xgame_windows_x86_64\</GameBin>
+
+    <OutputPath>$(MSBuildThisFileDirectory)..\code\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Xgame">
+      <HintPath>$(GameBin)Xgame.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Xgame.Application">
+      <HintPath>$(GameBin)Xgame.Application.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Xgame.Domain">
+      <HintPath>$(GameBin)Xgame.Domain.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Xgame.Infrastructure">
+      <HintPath>$(GameBin)Xgame.Infrastructure.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GodotSharp">
+      <HintPath>$(GameBin)GodotSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GameBin)0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

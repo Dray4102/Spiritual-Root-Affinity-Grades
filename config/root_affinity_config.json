@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 5,
+  "applyToPlayer": true,
+  "applyToNpcs": true,
+  "scaleCultivationProgress": true,
+  "scaleMethodMastery": true,
+  "scaleMethodBooks": true,
+  "scaleBodyCultivation": false,
+  "scaleSpiritCultivation": false,
+  "neutralizeVanillaDemandMultiplier": true,
+  "demandMultiplierAt5Roots": 1.0,
+  "turbidityCoefficient": 1.28,
+  "nonMatchingRootWeight": 1.0,
+  "minSpeedMultiplier": 0.08,
+  "maxSpeedMultiplier": 25.0,
+  "affinity": {
+    "min": 5,
+    "max": 150,
+    "birthBudgetMin": 80,
+    "birthBudgetMax": 100,
+    "birthErrorPct": 0.15,
+    "baseline": 100
+  },
+  "grades": [
+    {
+      "grade": 1,
+      "name": "凡品",
+      "nameEn": "Mortal",
+      "multiplier": 0.8,
+      "weight": 40
+    },
+    {
+      "grade": 2,
+      "name": "灵品",
+      "nameEn": "Spirit",
+      "multiplier": 1.2,
+      "weight": 30
+    },
+    {
+      "grade": 3,
+      "name": "地品",
+      "nameEn": "Earth",
+      "multiplier": 1.8,
+      "weight": 18
+    },
+    {
+      "grade": 4,
+      "name": "天品",
+      "nameEn": "Heaven",
+      "multiplier": 2.6,
+      "weight": 9
+    },
+    {
+      "grade": 5,
+      "name": "仙品",
+      "nameEn": "Immortal",
+      "multiplier": 3.6,
+      "weight": 3
+    }
+  ],
+  "minorBreakthrough": {
+    "enabled": true,
+    "applyToQi": true,
+    "applyToBody": true,
+    "applyToSpirit": true,
+    "affinityGainWeights": [
+      {
+        "amount": 1,
+        "weight": 60
+      },
+      {
+        "amount": 2,
+        "weight": 30
+      },
+      {
+        "amount": 3,
+        "weight": 10
+      }
+    ]
+  },
+  "techniqueLayerBonus": {
+    "enabled": true,
+    "affinityPerLayer": 2
+  },
+  "essence": {
+    "enabled": true,
+    "accruesPillToxin": false,
+    "fieldBaseRegenPerMonth": 3,
+    "fieldYieldMin": 2,
+    "fieldYieldMax": 4,
+    "fieldBaseStockMax": 12,
+    "marketArrivalPct": 12,
+    "marketArrivalMin": 2,
+    "marketArrivalMax": 2,
+    "marketStockCap": 2,
+    "pillBaseFruitMultiplier": 3.5,
+    "pillQualityFruitMultipliers": [
+      3.0,
+      3.5,
+      4.0,
+      4.5
+    ],
+    "qualityGains": [
+      {
+        "quality": 1,
+        "min": 2,
+        "max": 3,
+        "overPureMin": 1,
+        "overPureMax": 1
+      },
+      {
+        "quality": 2,
+        "min": 3,
+        "max": 4,
+        "overPureMin": 1,
+        "overPureMax": 2
+      },
+      {
+        "quality": 3,
+        "min": 4,
+        "max": 5,
+        "overPureMin": 2,
+        "overPureMax": 3
+      },
+      {
+        "quality": 4,
+        "min": 5,
+        "max": 6,
+        "overPureMin": 3,
+        "overPureMax": 3
+      }
+    ]
+  },
+  "npcStartingScaling": {
+    "enabled": true,
+    "ageMultiplierMin": 0.4,
+    "ageMultiplierMax": 0.7,
+    "errorMin": 0.8,
+    "errorMax": 1.15,
+    "affinityJitterPct": 0.08,
+    "onlyScaleUpFromBirthRoll": true,
+    "stageGrowthRate": 1.15,
+    "overStageFactor": 2.0,
+    "realmBaselineYears": {
+      "凡俗": 0.0,
+      "炼气": 11.0,
+      "筑基": 36.5,
+      "金丹": 84.0,
+      "元婴": 265.0,
+      "化神": 430.0,
+      "炼虚": 800.0,
+      "合体": 1500.0,
+      "大乘": 2800.0
+    },
+    "realmNominalStageQi": {
+      "炼气": 230,
+      "筑基": 2600,
+      "金丹": 10000,
+      "元婴": 32000,
+      "化神": 100000,
+      "炼虚": 300000,
+      "合体": 900000,
+      "大乘": 2700000
+    }
+  }
+}
