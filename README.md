@@ -260,7 +260,7 @@ Because `FieldTending.CropScale(grade) = 0.7^(grade - 1)` slows higher-tier frui
 
 ## Configuration (`config/root_affinity_config.json`)
 
-Every gameplay parameter can be customized locally in `mods/custom.root_affinity/config/root_affinity_config.json` without recompiling the DLL (restart the game after editing):
+Every gameplay parameter can be customized locally in `mods/Spiritual Root Affinity & Grades/config/root_affinity_config.json` without recompiling the DLL (restart the game after editing):
 
 | Config Key | Default | Description |
 |---|---|---|
@@ -284,17 +284,17 @@ Every gameplay parameter can be customized locally in `mods/custom.root_affinity
 
 ### For Players (Precompiled Release)
 1. Extract the `custom.root_affinity` folder into your game's `mods/` directory so the manifest sits at:
-   `mods/custom.root_affinity/mod.json`
-2. Verify `mods/custom.root_affinity/code/custom.root_affinity.dll` is present.
+   `mods/Spiritual Root Affinity & Gradesy/mod.json`
+2. Verify `mods/Spiritual Root Affinity & Grades/code/custom.root_affinity.dll` is present.
 3. Launch **归墟行**, open **Mods (`模组`)**, accept the first-time code-mod confirmation dialog, verify `0` validation errors and the **Contains Code (`含代码`)** badge, enable **Spiritual Root Affinity & Grades**, and restart the game.
 
 ### Building From Source (.NET 8 SDK / JetBrains Rider)
-1. Open `mods/custom.root_affinity/src/RootAffinityMod.csproj` in JetBrains Rider (or open a terminal inside `src/`).
+1. Open `mods/Spiritual Root Affinity & Grades/src/RootAffinityMod.csproj` in JetBrains Rider (or open a terminal inside `src/`).
 2. If your game is not installed at the default `<GameBin>` path in the `.csproj`, pass your game binary folder via:
    ```bash
    dotnet build -p:GameBin="C:\Path\To\data_Xgame_windows_x86_64\"
    ```
-3. Confirm `mods/custom.root_affinity/code/custom.root_affinity.dll` is emitted.
+3. Confirm `mods/Spiritual Root Affinity & Grades/code/custom.root_affinity.dll` is emitted.
 4. *(Before packaging/publishing, delete `src/obj/` per Chapter 70.)*
 
 ---
