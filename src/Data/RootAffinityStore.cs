@@ -4,13 +4,28 @@ using System.Text;
 using System.Text.Json;
 using Custom.RootAffinity.Config;
 using Custom.RootAffinity.Engine;
+using Xgame.Domain.Characters;
 using Xgame.Domain.Content;
+using Xgame.Domain.Cultivation;
 using Xgame.Domain.World;
 
 namespace Custom.RootAffinity.Data;
 
 public static class RootAffinityStore
 {
+    private const string EmbeddedGradesKey = "custom.root_affinity:g";
+    private const string EmbeddedAffinitiesKey = "custom.root_affinity:a";
+    private const long EmbeddedVersionFlag = 1L << 60;
+
+    private static readonly string[] CanonicalRoots =
+    [
+        "root.metal",
+        "root.wood",
+        "root.water",
+        "root.fire",
+        "root.earth"
+    ];
+
     private static readonly object Sync = new();
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -24,9 +39,10 @@ public static class RootAffinityStore
     private static Guid _activeWorldId = Guid.Empty;
     private static int _activeWorldSeed;
     private static string? _activePlayerPersonId;
+    private static WorldCharacter? _activePlayer;
     private static CultivationMethodCatalogDefinition? _activeMethods;
+    private static MethodBookCatalogDefinition? _activeMethodBooks;
     private static WorldRootAffinitySaveFile _activeData = new();
-    private static bool _dirty;
 
     private static readonly Dictionary<(int Seed, string PersonId, string RootId), RootAffinityProfile> Cache = new();
 
@@ -50,6 +66,28 @@ public static class RootAffinityStore
             lock (Sync)
             {
                 return _activePlayerPersonId;
+            }
+        }
+    }
+
+    public static WorldCharacter? ActivePlayer
+    {
+        get
+        {
+            lock (Sync)
+            {
+                return _activePlayer;
+            }
+        }
+    }
+
+    public static MethodBookCatalogDefinition? ActiveMethodBooks
+    {
+        get
+        {
+            lock (Sync)
+            {
+                return _activeMethodBooks;
             }
         }
     }
@@ -78,6 +116,19 @@ public static class RootAffinityStore
         }
     }
 
+    public static void BindMethodBooks(MethodBookCatalogDefinition? books)
+    {
+        if (books is null)
+        {
+            return;
+        }
+
+        lock (Sync)
+        {
+            _activeMethodBooks = books;
+        }
+    }
+
     public static void Initialize(string modFolder, RootAffinityConfig config)
     {
         lock (Sync)
@@ -88,6 +139,28 @@ public static class RootAffinityStore
         }
     }
 
+    /// <summary>
+    /// Force-reloads in-memory root profiles strictly from a save file snapshot that was just
+    /// loaded by JsonSaveGameRepository. Guarantees rolling back to an older save slot (even with
+    /// the same WorldId) restores that save's exact Grades and Affinities.
+    /// </summary>
+    public static void LoadFromSavedSnapshot(WorldSnapshot? snapshot)
+    {
+        if (snapshot is null)
+        {
+            return;
+        }
+
+        lock (Sync)
+        {
+            ResetFromSnapshotLocked(snapshot);
+        }
+    }
+
+    /// <summary>
+    /// Binds the active runtime world snapshot. Resets RAM when switching to a different world
+    /// (e.g., starting a New Game) and seeds any newly spawned characters or newly gained roots.
+    /// </summary>
     public static void BindWorld(WorldSnapshot? world)
     {
         if (world is null)
@@ -97,34 +170,40 @@ public static class RootAffinityStore
 
         lock (Sync)
         {
-            _activePlayerPersonId = world.PlayerPersonId;
+            BindWorldLocked(world);
+        }
+    }
 
-            bool switched = _activeWorldId != world.WorldId
-                || _activeWorldSeed != world.WorldSeed
-                || world.WorldId == Guid.Empty;
+    /// <summary>
+    /// Embeds every character's current Grades and Affinities directly into the WorldSnapshot
+    /// before JsonSaveGameRepository serializes it to disk (autosave, quicksave, manual, ironman).
+    /// </summary>
+    public static WorldSnapshot EmbedIntoSnapshot(WorldSnapshot snapshot)
+    {
+        if (snapshot is null)
+        {
+            return snapshot!;
+        }
 
-            if (switched)
+        lock (Sync)
+        {
+            BindWorldLocked(snapshot);
+
+            WorldCharacter[]? updatedChars = EmbedListLocked(snapshot.Characters);
+            WorldCharacter[]? updatedDeparted = snapshot.Departed is not null
+                ? EmbedListLocked(snapshot.Departed)
+                : null;
+
+            if (updatedChars is null && updatedDeparted is null)
             {
-                if (_dirty && _activeWorldId != Guid.Empty)
-                {
-                    SaveLocked();
-                }
-
-                _activeWorldId = world.WorldId;
-                _activeWorldSeed = world.WorldSeed;
-                Cache.Clear();
-                _activeData = LoadWorldLocked(world.WorldId, world.WorldSeed);
-                _dirty = false;
+                return snapshot;
             }
 
-            if (world.Characters is not null)
+            return snapshot with
             {
-                bool addedAny = SeedMissingCharactersLocked(world);
-                if (addedAny && switched)
-                {
-                    SaveLocked();
-                }
-            }
+                Characters = updatedChars ?? snapshot.Characters,
+                Departed = updatedDeparted ?? snapshot.Departed
+            };
         }
     }
 
@@ -163,7 +242,6 @@ public static class RootAffinityStore
 
             byRoot[rootId] = clamped;
             Cache[(_activeWorldSeed, personId, rootId)] = clamped;
-            _dirty = true;
             return clamped;
         }
     }
@@ -201,20 +279,239 @@ public static class RootAffinityStore
                 Cache[(_activeWorldSeed, personId, rootId)] = clamped;
             }
 
-            _dirty = true;
             return clamped;
         }
     }
 
+    /// <summary>
+    /// Retained for API compatibility; persistence is now embedded directly into each game save
+    /// via EmbedIntoSnapshot on SaveAsync / SaveToSlotAsync.
+    /// </summary>
     public static void PersistActiveWorld()
     {
-        lock (Sync)
+    }
+
+    private static void BindWorldLocked(WorldSnapshot world)
+    {
+        _activePlayerPersonId = world.PlayerPersonId;
+        _activePlayer = world.PersonById(world.PlayerPersonId);
+
+        bool switched = _activeWorldId != world.WorldId
+            || _activeWorldSeed != world.WorldSeed
+            || world.WorldId == Guid.Empty;
+
+        if (switched)
         {
-            if (_dirty && _activeWorldId != Guid.Empty)
+            ResetFromSnapshotLocked(world);
+            return;
+        }
+
+        if (world.Characters is not null)
+        {
+            SeedMissingCharactersLocked(world);
+        }
+    }
+
+    private static void ResetFromSnapshotLocked(WorldSnapshot world)
+    {
+        _activeWorldId = world.WorldId;
+        _activeWorldSeed = world.WorldSeed;
+        _activePlayerPersonId = world.PlayerPersonId;
+        _activePlayer = world.PersonById(world.PlayerPersonId);
+        Cache.Clear();
+
+        WorldRootAffinitySaveFile nextData = new()
+        {
+            WorldId = world.WorldId,
+            WorldSeed = world.WorldSeed
+        };
+
+        int embeddedCount = ReadEmbeddedCharactersLocked(world, nextData);
+        if (embeddedCount == 0)
+        {
+            // One-time read-only migration for saves created with v1.4.1 (which wrote to data/world_<id>.json).
+            WorldRootAffinitySaveFile? legacy = TryLoadLegacyWorldFileLocked(world.WorldId, world.WorldSeed);
+            if (legacy is not null)
             {
-                SaveLocked();
+                nextData = legacy;
             }
         }
+
+        _activeData = nextData;
+
+        if (world.Characters is not null)
+        {
+            SeedMissingCharactersLocked(world);
+        }
+    }
+
+    private static int ReadEmbeddedCharactersLocked(WorldSnapshot world, WorldRootAffinitySaveFile target)
+    {
+        int loadedCount = 0;
+        if (world.Characters is not null)
+        {
+            loadedCount += ReadEmbeddedListLocked(world.Characters, world.WorldSeed, target);
+        }
+
+        if (world.Departed is not null)
+        {
+            loadedCount += ReadEmbeddedListLocked(world.Departed, world.WorldSeed, target);
+        }
+
+        return loadedCount;
+    }
+
+    private static int ReadEmbeddedListLocked(
+        IReadOnlyList<WorldCharacter> list,
+        int worldSeed,
+        WorldRootAffinitySaveFile target)
+    {
+        int count = 0;
+        for (int i = 0; i < list.Count; i++)
+        {
+            WorldCharacter person = list[i];
+            if (person is null)
+            {
+                continue;
+            }
+
+            IReadOnlyDictionary<string, long>? events = person.Crafts?.LastPracticeEvents;
+            if (events is null
+                || !events.TryGetValue(EmbeddedGradesKey, out long packedGrades)
+                || !events.TryGetValue(EmbeddedAffinitiesKey, out long packedAffinities))
+            {
+                continue;
+            }
+
+            Dictionary<string, RootAffinityProfile>? unpacked = UnpackProfiles(packedGrades, packedAffinities);
+            if (unpacked is null || unpacked.Count == 0)
+            {
+                continue;
+            }
+
+            Dictionary<string, RootAffinityProfile> clampedMap = new(StringComparer.Ordinal);
+            foreach (KeyValuePair<string, RootAffinityProfile> pair in unpacked)
+            {
+                RootAffinityProfile clamped = Clamp(pair.Value);
+                clampedMap[pair.Key] = clamped;
+                Cache[(worldSeed, person.PersonId, pair.Key)] = clamped;
+            }
+
+            target.Characters[person.PersonId] = clampedMap;
+            count++;
+        }
+
+        return count;
+    }
+
+    private static WorldCharacter[]? EmbedListLocked(IReadOnlyList<WorldCharacter> list)
+    {
+        if (list.Count == 0)
+        {
+            return null;
+        }
+
+        WorldCharacter[]? copy = null;
+        for (int i = 0; i < list.Count; i++)
+        {
+            WorldCharacter person = list[i];
+            if (person is null)
+            {
+                continue;
+            }
+
+            if (!_activeData.Characters.TryGetValue(person.PersonId, out Dictionary<string, RootAffinityProfile>? byRoot)
+                || byRoot.Count == 0)
+            {
+                continue;
+            }
+
+            (long packedGrades, long packedAffinities) = PackProfiles(byRoot);
+            if (packedGrades == 0L || packedAffinities == 0L)
+            {
+                continue;
+            }
+
+            IReadOnlyDictionary<string, long>? existingEvents = person.Crafts?.LastPracticeEvents;
+            if (existingEvents is not null
+                && existingEvents.TryGetValue(EmbeddedGradesKey, out long curG) && curG == packedGrades
+                && existingEvents.TryGetValue(EmbeddedAffinitiesKey, out long curA) && curA == packedAffinities)
+            {
+                continue;
+            }
+
+            CraftState craftState = person.Crafts ?? CraftState.Empty;
+            Dictionary<string, long> nextEvents = existingEvents is not null
+                ? new Dictionary<string, long>(existingEvents, StringComparer.Ordinal)
+                : new Dictionary<string, long>(StringComparer.Ordinal);
+            nextEvents[EmbeddedGradesKey] = packedGrades;
+            nextEvents[EmbeddedAffinitiesKey] = packedAffinities;
+
+            WorldCharacter updated = person with
+            {
+                Crafts = craftState with
+                {
+                    LastPracticeEvents = nextEvents
+                }
+            };
+
+            if (copy is null)
+            {
+                copy = new WorldCharacter[list.Count];
+                for (int j = 0; j < list.Count; j++)
+                {
+                    copy[j] = list[j];
+                }
+            }
+
+            copy[i] = updated;
+        }
+
+        return copy;
+    }
+
+    private static (long Grades, long Affinities) PackProfiles(Dictionary<string, RootAffinityProfile> byRoot)
+    {
+        long g = EmbeddedVersionFlag;
+        long a = EmbeddedVersionFlag;
+        bool any = false;
+
+        for (int i = 0; i < CanonicalRoots.Length; i++)
+        {
+            if (!byRoot.TryGetValue(CanonicalRoots[i], out RootAffinityProfile? profile))
+            {
+                continue;
+            }
+
+            int grade = Math.Clamp(profile.Grade, 1, 9);
+            int affinity = Math.Clamp(profile.Affinity, 1, 1000);
+            g |= ((long)grade & 0xFL) << (i * 4);
+            a |= ((long)affinity & 0x3FFL) << (i * 10);
+            any = true;
+        }
+
+        return any ? (g, a) : (0L, 0L);
+    }
+
+    private static Dictionary<string, RootAffinityProfile>? UnpackProfiles(long packedGrades, long packedAffinities)
+    {
+        if ((packedGrades & EmbeddedVersionFlag) == 0L || (packedAffinities & EmbeddedVersionFlag) == 0L)
+        {
+            return null;
+        }
+
+        Dictionary<string, RootAffinityProfile> result = new(StringComparer.Ordinal);
+        for (int i = 0; i < CanonicalRoots.Length; i++)
+        {
+            int grade = (int)((packedGrades >> (i * 4)) & 0xFL);
+            int affinity = (int)((packedAffinities >> (i * 10)) & 0x3FFL);
+            if (grade > 0 && affinity > 0)
+            {
+                result[CanonicalRoots[i]] = new RootAffinityProfile(grade, affinity);
+            }
+        }
+
+        return result;
     }
 
     private static bool SeedMissingCharactersLocked(WorldSnapshot world)
@@ -275,7 +572,6 @@ public static class RootAffinityStore
                 byRoot[rootId] = clamped;
                 Cache[(world.WorldSeed, person.PersonId, rootId)] = clamped;
                 addedAny = true;
-                _dirty = true;
             }
         }
 
@@ -376,23 +672,17 @@ public static class RootAffinityStore
         return new RootAffinityProfile(grade, affinity);
     }
 
-    private static string DataPathFor(Guid worldId)
-    {
-        string dataDir = Path.Combine(_modFolder, "data");
-        return Path.Combine(dataDir, $"world_{worldId:N}.json");
-    }
-
-    private static WorldRootAffinitySaveFile LoadWorldLocked(Guid worldId, int worldSeed)
+    private static WorldRootAffinitySaveFile? TryLoadLegacyWorldFileLocked(Guid worldId, int worldSeed)
     {
         if (worldId == Guid.Empty || string.IsNullOrEmpty(_modFolder))
         {
-            return new WorldRootAffinitySaveFile { WorldId = worldId, WorldSeed = worldSeed };
+            return null;
         }
 
-        string path = DataPathFor(worldId);
+        string path = Path.Combine(_modFolder, "data", $"world_{worldId:N}.json");
         if (!File.Exists(path))
         {
-            return new WorldRootAffinitySaveFile { WorldId = worldId, WorldSeed = worldSeed };
+            return null;
         }
 
         try
@@ -404,42 +694,15 @@ public static class RootAffinityStore
                 loaded.Characters ??= new Dictionary<string, Dictionary<string, RootAffinityProfile>>(StringComparer.Ordinal);
                 loaded.WorldId = worldId;
                 loaded.WorldSeed = worldSeed;
+                Console.WriteLine($"[custom.root_affinity] Migrated legacy world data '{Path.GetFileName(path)}' into memory; it will embed directly into the game save on next save.");
                 return loaded;
             }
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"[custom.root_affinity] Could not read world data '{path}': {ex.Message}");
+            Console.WriteLine($"[custom.root_affinity] Could not read legacy world data '{path}': {ex.Message}");
         }
 
-        return new WorldRootAffinitySaveFile { WorldId = worldId, WorldSeed = worldSeed };
-    }
-
-    private static void SaveLocked()
-    {
-        if (_activeWorldId == Guid.Empty || string.IsNullOrEmpty(_modFolder))
-        {
-            return;
-        }
-
-        try
-        {
-            string path = DataPathFor(_activeWorldId);
-            string? dir = Path.GetDirectoryName(path);
-            if (!string.IsNullOrEmpty(dir))
-            {
-                Directory.CreateDirectory(dir);
-            }
-
-            string tmp = path + ".tmp";
-            string json = JsonSerializer.Serialize(_activeData, JsonOptions);
-            File.WriteAllText(tmp, json, Encoding.UTF8);
-            File.Move(tmp, path, overwrite: true);
-            _dirty = false;
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"[custom.root_affinity] Could not save world data: {ex.Message}");
-        }
+        return null;
     }
 }

@@ -270,6 +270,22 @@ internal static class MethodMasteryAdvancePatch
                 method,
                 method.Track);
             months *= mult;
+            return;
+        }
+
+        if (!CultivationContext.InSettleMonth)
+        {
+            WorldCharacter? player = RootAffinityStore.ActivePlayer;
+            if (player is not null && ReferenceEquals(player.Profile.SpiritualRootIds, practitionerRoots))
+            {
+                double mult = RootAffinityEngine.GetCultivationMethodMultiplier(
+                    RootAffinityStore.ActiveWorldSeed,
+                    RootAffinityStore.ActivePlayerPersonId,
+                    player,
+                    method,
+                    method.Track);
+                months *= mult;
+            }
         }
     }
 }
@@ -285,21 +301,35 @@ internal static class BookMasteryAdvancePatch
         }
 
         CultivationContext.BookPracticeScope? scope = CultivationContext.CurrentBookPractice;
-        if (scope is null)
+        if (scope is not null)
         {
+            IReadOnlyList<string> roots = scope.Books.RootsOf(book);
+            double mult = RootAffinityEngine.GetBookMultiplier(
+                scope.WorldSeed,
+                scope.PlayerPersonId,
+                scope.Person,
+                roots);
+            months *= mult;
             return;
         }
 
-        IReadOnlyList<string> roots = scope.Books.RootsOf(book);
-        double mult = RootAffinityEngine.GetBookMultiplier(
-            scope.WorldSeed,
-            scope.PlayerPersonId,
-            scope.Person,
-            roots);
-        months *= mult;
+        if (!CultivationContext.InSettleMonth)
+        {
+            WorldCharacter? player = RootAffinityStore.ActivePlayer;
+            MethodBookCatalogDefinition? books = RootAffinityStore.ActiveMethodBooks;
+            if (player is not null && books is not null)
+            {
+                IReadOnlyList<string> roots = books.RootsOf(book);
+                double mult = RootAffinityEngine.GetBookMultiplier(
+                    RootAffinityStore.ActiveWorldSeed,
+                    RootAffinityStore.ActivePlayerPersonId,
+                    player,
+                    roots);
+                months *= mult;
+            }
+        }
     }
 }
-
 internal static class DynamicCultivationHelperPatches
 {
     private static FieldInfo? _trackBarTupleItem1Field;

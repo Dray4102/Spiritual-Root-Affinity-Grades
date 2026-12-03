@@ -3,8 +3,7 @@
   "name": "Spiritual Root Affinity & Grades /灵根亲和与品阶",
   "nameEn": "Spiritual Root Affinity & Grades",
   "author": "Dray4102",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Reworks Qi Refining spirit-root absorption, affinity (5–150), five quality tiers, and multi-spirit-root impurity. Body Refining and Spirit Refining retain their original cultivation speeds. Minor-realm breakthroughs grant +1–3 affinity based on weighted probabilities. Adds Five-Element Spirit Fruits (rare in markets, growable in spirit fields; Tier 1 produces 2–4 fruits per month, with higher tiers producing less frequently) and Five-Element Spirit Root Essence (craft 2 essences using 9–18 fruits; increases affinity based on quality, with gains halved once affinity reaches 100). Each completed layer of a Five-Element cultivation technique grants +2 affinity to its corresponding spirit root.",
   "gameVersion": "0.14.2"
 }
-

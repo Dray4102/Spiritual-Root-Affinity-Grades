@@ -30,7 +30,7 @@ public static class ModEntry
         DynamicCultivationHelperPatches.Apply(harmony);
 
         Console.WriteLine(
-            $"[custom.root_affinity] v1.4.1 Initialized (k_turb={config.TurbidityCoefficient:0.##}, techBonus=+{config.TechniqueLayerBonus.AffinityPerLayer}/layer, essence={config.Essence.Enabled}, marketPct={config.Essence.MarketArrivalPct}%).");
+            $"[custom.root_affinity] v1.4.2 Initialized (k_turb={config.TurbidityCoefficient:0.##}, techBonus=+{config.TechniqueLayerBonus.AffinityPerLayer}/layer, essence={config.Essence.Enabled}, marketPct={config.Essence.MarketArrivalPct}%).");
     }
 }
 

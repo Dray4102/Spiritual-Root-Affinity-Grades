@@ -49,6 +49,7 @@ internal static class CharacterSheetBuildRootsPatch
         if (content is not null)
         {
             RootAffinityStore.BindMethods(content.CultivationMethods);
+            RootAffinityStore.BindMethodBooks(content.MethodBooks);
         }
 
         int worldSeed = world?.WorldSeed ?? RootAffinityStore.ActiveWorldSeed;
