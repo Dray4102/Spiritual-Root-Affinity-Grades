@@ -107,7 +107,7 @@ public static class RootAffinityEngine
         for (int i = 0; i < n; i++)
         {
             string rootId = elementalRoots[i];
-            RootAffinityProfile profile = RootAffinityStore.GetOrCreate(worldSeed, person.PersonId, rootId, n);
+            RootAffinityProfile profile = RootAffinityStore.GetForCharacter(worldSeed, person, rootId, n);
             RootGradeDefinition grade = config.ResolveGrade(profile.Grade);
 
             int techBonus = techBonuses.GetValueOrDefault(rootId, 0);

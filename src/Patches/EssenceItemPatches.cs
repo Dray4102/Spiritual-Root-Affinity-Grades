@@ -198,7 +198,7 @@ internal static class EssenceUseHelper
             int actual = Math.Min(rolled, config.Affinity.Max - currentAffinity);
             if (actual > 0)
             {
-                RootAffinityStore.AddAffinity(worldSeed, working.PersonId, spec.RootId, actual, rootCount);
+                nextPerson = RootAffinityStore.WithAddedAffinity(worldSeed, nextPerson, spec.RootId, actual);
                 currentAffinity += actual;
                 totalGained += actual;
             }

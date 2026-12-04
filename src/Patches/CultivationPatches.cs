@@ -102,7 +102,20 @@ internal static class PracticeOncePatch
     {
         RootAffinityStore.BindWorld(world);
         RootAffinityStore.BindMethods(content.CultivationMethods);
+        RootAffinityStore.BindMethodBooks(content.MethodBooks);
         CultivationContext.PushPractice(world, player, track);
+    }
+
+    private static void Postfix(ref MeditationOutcome __result)
+    {
+        List<(string PersonId, string RootId, int Delta)>? gains = CultivationContext.DrainPendingPracticeGains();
+        if (gains is not null && __result is not null && __result.Accepted)
+        {
+            __result = __result with
+            {
+                World = RootAffinityStore.ApplyGainsToWorld(__result.World, gains)
+            };
+        }
     }
 
     private static void Finalizer()
@@ -149,7 +162,7 @@ internal static class QiMinorBreakthroughPatch
     private static void Postfix(
         WorldCharacter person,
         int worldSeed,
-        WorldCharacter __result)
+        ref WorldCharacter __result)
     {
         if (person is null || __result is null || !person.IsAlive || !__result.IsAlive)
         {
@@ -168,9 +181,9 @@ internal static class QiMinorBreakthroughPatch
         }
 
         string? playerPersonId = CultivationContext.CurrentPractice?.PlayerPersonId
-            ?? (CultivationContext.InSettleMonth ? CultivationContext.CurrentPlayerPersonId : RootAffinityStore.ActivePlayerPersonId);
+                                 ?? (CultivationContext.InSettleMonth ? CultivationContext.CurrentPlayerPersonId : RootAffinityStore.ActivePlayerPersonId);
 
-        MinorBreakthroughAffinityRules.GrantForMinorBreakthrough(
+        __result = MinorBreakthroughAffinityRules.GrantForMinorBreakthroughPure(
             worldSeed,
             playerPersonId,
             __result,

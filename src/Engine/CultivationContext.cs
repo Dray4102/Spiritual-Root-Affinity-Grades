@@ -32,6 +32,9 @@ internal static class CultivationContext
     [ThreadStatic]
     private static WorldCharacter? _lastRankCeilingPerson;
 
+    [ThreadStatic]
+    private static List<(string PersonId, string RootId, int Delta)>? _pendingPracticeGains;
+    
     public static bool InRefineFactors => _refineFactorsDepth > 0;
 
     public static bool InSettleMonth => _settleMonthDepth > 0;
@@ -130,6 +133,29 @@ internal static class CultivationContext
 
     public static WorldCharacter? LastRankCeilingPerson => _settleMonthDepth > 0 ? _lastRankCeilingPerson : null;
 
+    public static void RecordPendingPracticeGain(string personId, string rootId, int delta)
+    {
+        if (delta == 0 || string.IsNullOrEmpty(personId) || string.IsNullOrEmpty(rootId))
+        {
+            return;
+        }
+
+        _pendingPracticeGains ??= new List<(string PersonId, string RootId, int Delta)>();
+        _pendingPracticeGains.Add((personId, rootId, delta));
+    }
+
+    public static List<(string PersonId, string RootId, int Delta)>? DrainPendingPracticeGains()
+    {
+        if (_pendingPracticeGains is null || _pendingPracticeGains.Count == 0)
+        {
+            return null;
+        }
+
+        List<(string PersonId, string RootId, int Delta)> drained = new(_pendingPracticeGains);
+        _pendingPracticeGains.Clear();
+        return drained;
+    }
+    
     public static void PushPractice(WorldSnapshot world, WorldCharacter person, string track)
     {
         _worldSeed = world.WorldSeed;
@@ -143,6 +169,11 @@ internal static class CultivationContext
         if (_practiceScopes is { Count: > 0 })
         {
             _practiceScopes.Pop();
+        }
+
+        if (_practiceScopes is null || _practiceScopes.Count == 0)
+        {
+            _pendingPracticeGains?.Clear();
         }
     }
 

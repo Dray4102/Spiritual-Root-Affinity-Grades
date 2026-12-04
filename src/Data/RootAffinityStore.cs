@@ -45,6 +45,7 @@ public static class RootAffinityStore
     private static WorldRootAffinitySaveFile _activeData = new();
 
     private static readonly Dictionary<(int Seed, string PersonId, string RootId), RootAffinityProfile> Cache = new();
+    private static readonly Dictionary<(Guid WorldId, string PersonId, string RootId), int> PendingAffinityDeltas = new();
 
     public static RootAffinityConfig Config => _config;
 
@@ -136,14 +137,10 @@ public static class RootAffinityStore
             _modFolder = modFolder;
             _config = config.Normalized();
             Cache.Clear();
+            PendingAffinityDeltas.Clear();
         }
     }
 
-    /// <summary>
-    /// Force-reloads in-memory root profiles strictly from a save file snapshot that was just
-    /// loaded by JsonSaveGameRepository. Guarantees rolling back to an older save slot (even with
-    /// the same WorldId) restores that save's exact Grades and Affinities.
-    /// </summary>
     public static void LoadFromSavedSnapshot(WorldSnapshot? snapshot)
     {
         if (snapshot is null)
@@ -157,10 +154,6 @@ public static class RootAffinityStore
         }
     }
 
-    /// <summary>
-    /// Binds the active runtime world snapshot. Resets RAM when switching to a different world
-    /// (e.g., starting a New Game) and seeds any newly spawned characters or newly gained roots.
-    /// </summary>
     public static void BindWorld(WorldSnapshot? world)
     {
         if (world is null)
@@ -174,10 +167,6 @@ public static class RootAffinityStore
         }
     }
 
-    /// <summary>
-    /// Embeds every character's current Grades and Affinities directly into the WorldSnapshot
-    /// before JsonSaveGameRepository serializes it to disk (autosave, quicksave, manual, ironman).
-    /// </summary>
     public static WorldSnapshot EmbedIntoSnapshot(WorldSnapshot snapshot)
     {
         if (snapshot is null)
@@ -189,9 +178,9 @@ public static class RootAffinityStore
         {
             BindWorldLocked(snapshot);
 
-            WorldCharacter[]? updatedChars = EmbedListLocked(snapshot.Characters);
+            WorldCharacter[]? updatedChars = EmbedListLocked(snapshot.Characters, snapshot.WorldSeed);
             WorldCharacter[]? updatedDeparted = snapshot.Departed is not null
-                ? EmbedListLocked(snapshot.Departed)
+                ? EmbedListLocked(snapshot.Departed, snapshot.WorldSeed)
                 : null;
 
             if (updatedChars is null && updatedDeparted is null)
@@ -207,25 +196,160 @@ public static class RootAffinityStore
         }
     }
 
+    /// <summary>
+    /// Reads the character's authoritative root profile: embedded on person.Crafts.LastPracticeEvents first,
+    /// falling back to _activeData / Cache / birth roll, plus any pending NPC delta.
+    /// </summary>
+    public static RootAffinityProfile GetForCharacter(
+        int worldSeed,
+        WorldCharacter person,
+        string rootId,
+        int elementalRootCount = 1)
+    {
+        lock (Sync)
+        {
+            RootAffinityProfile baseProfile;
+            if (TryReadEmbeddedProfile(person, rootId, out RootAffinityProfile embedded))
+            {
+                baseProfile = Clamp(embedded);
+            }
+            else
+            {
+                baseProfile = GetOrCreateLocked(worldSeed, person.PersonId, rootId, elementalRootCount);
+            }
+
+            if (PendingAffinityDeltas.TryGetValue((_activeWorldId, person.PersonId, rootId), out int pending) && pending != 0)
+            {
+                return Clamp(new RootAffinityProfile(baseProfile.Grade, baseProfile.Affinity + pending));
+            }
+
+            return baseProfile;
+        }
+    }
+
+    /// <summary>
+    /// Pure immutable helper: returns a new WorldCharacter with rootId's Affinity increased by delta
+    /// inside Crafts.LastPracticeEvents. Does NOT mutate static RAM, so UI dry-run / preview calls
+    /// can never double-apply affinity gains.
+    /// </summary>
+    public static WorldCharacter WithAddedAffinity(
+        int worldSeed,
+        WorldCharacter person,
+        string rootId,
+        int delta)
+    {
+        if (person is null || delta == 0 || string.IsNullOrEmpty(rootId))
+        {
+            return person!;
+        }
+
+        lock (Sync)
+        {
+            Dictionary<string, RootAffinityProfile> map = BuildAuthoritativeRootsLocked(worldSeed, person, consumePendingDeltas: false);
+            int n = Math.Max(1, ExtractElementalRoots(person.Profile.SpiritualRootIds).Count);
+
+            if (!map.TryGetValue(rootId, out RootAffinityProfile? current))
+            {
+                current = GetOrCreateLocked(worldSeed, person.PersonId, rootId, n);
+            }
+
+            map[rootId] = Clamp(new RootAffinityProfile(current.Grade, current.Affinity + delta));
+            (long packedGrades, long packedAffinities) = PackProfiles(map);
+            return packedGrades != 0L && packedAffinities != 0L
+                ? WithPackedRoots(person, packedGrades, packedAffinities)
+                : person;
+        }
+    }
+
+    /// <summary>
+    /// Pure immutable helper: applies a batch of (PersonId, RootId, Delta) gains directly onto
+    /// the returned WorldSnapshot.
+    /// </summary>
+    public static WorldSnapshot ApplyGainsToWorld(
+        WorldSnapshot world,
+        IReadOnlyList<(string PersonId, string RootId, int Delta)> gains)
+    {
+        if (world is null || gains is null || gains.Count == 0 || world.Characters is null || world.Characters.Count == 0)
+        {
+            return world!;
+        }
+
+        Dictionary<string, List<(string RootId, int Delta)>> byPerson = new(StringComparer.Ordinal);
+        for (int i = 0; i < gains.Count; i++)
+        {
+            (string pid, string rid, int delta) = gains[i];
+            if (delta == 0 || string.IsNullOrEmpty(pid) || string.IsNullOrEmpty(rid))
+            {
+                continue;
+            }
+
+            if (!byPerson.TryGetValue(pid, out List<(string RootId, int Delta)>? list))
+            {
+                list = new List<(string RootId, int Delta)>();
+                byPerson[pid] = list;
+            }
+
+            list.Add((rid, delta));
+        }
+
+        if (byPerson.Count == 0)
+        {
+            return world;
+        }
+
+        WorldCharacter[]? updatedChars = null;
+        for (int i = 0; i < world.Characters.Count; i++)
+        {
+            WorldCharacter person = world.Characters[i];
+            if (person is null || !byPerson.TryGetValue(person.PersonId, out List<(string RootId, int Delta)>? personGains))
+            {
+                continue;
+            }
+
+            WorldCharacter next = person;
+            for (int g = 0; g < personGains.Count; g++)
+            {
+                next = WithAddedAffinity(world.WorldSeed, next, personGains[g].RootId, personGains[g].Delta);
+            }
+
+            if (updatedChars is null)
+            {
+                updatedChars = new WorldCharacter[world.Characters.Count];
+                for (int j = 0; j < world.Characters.Count; j++)
+                {
+                    updatedChars[j] = world.Characters[j];
+                }
+            }
+
+            updatedChars[i] = next;
+        }
+
+        return updatedChars is not null ? world with { Characters = updatedChars } : world;
+    }
+
+    /// <summary>
+    /// Queues an affinity delta for hooks that cannot return a modified WorldCharacter (e.g., NPC
+    /// Body/Spirit minor breakthroughs inside SettleMonth). Folded into Crafts.LastPracticeEvents on save.
+    /// </summary>
+    public static void AddPendingAffinityDelta(string personId, string rootId, int delta)
+    {
+        if (delta == 0 || string.IsNullOrEmpty(personId) || string.IsNullOrEmpty(rootId))
+        {
+            return;
+        }
+
+        lock (Sync)
+        {
+            (Guid, string, string) key = (_activeWorldId, personId, rootId);
+            PendingAffinityDeltas[key] = PendingAffinityDeltas.GetValueOrDefault(key, 0) + delta;
+        }
+    }
+
     public static RootAffinityProfile GetOrCreate(int worldSeed, string personId, string rootId, int elementalRootCount = 1)
     {
         lock (Sync)
         {
-            if (_activeData.Characters.TryGetValue(personId, out Dictionary<string, RootAffinityProfile>? byRoot) &&
-                byRoot.TryGetValue(rootId, out RootAffinityProfile? saved))
-            {
-                return Clamp(saved);
-            }
-
-            (int, string, string) key = (worldSeed, personId, rootId);
-            if (Cache.TryGetValue(key, out RootAffinityProfile? cached))
-            {
-                return cached;
-            }
-
-            RootAffinityProfile rolled = RollSingleBirthRoot(worldSeed, personId, rootId, Math.Max(1, elementalRootCount), _config);
-            Cache[key] = rolled;
-            return rolled;
+            return GetOrCreateLocked(worldSeed, personId, rootId, elementalRootCount);
         }
     }
 
@@ -242,6 +366,7 @@ public static class RootAffinityStore
 
             byRoot[rootId] = clamped;
             Cache[(_activeWorldSeed, personId, rootId)] = clamped;
+            PendingAffinityDeltas.Remove((_activeWorldId, personId, rootId));
             return clamped;
         }
     }
@@ -250,23 +375,10 @@ public static class RootAffinityStore
     {
         lock (Sync)
         {
-            RootAffinityProfile current;
-            if (_activeData.Characters.TryGetValue(personId, out Dictionary<string, RootAffinityProfile>? byRoot) &&
-                byRoot.TryGetValue(rootId, out RootAffinityProfile? saved))
-            {
-                current = Clamp(saved);
-            }
-            else if (Cache.TryGetValue((worldSeed, personId, rootId), out RootAffinityProfile? cached))
-            {
-                current = Clamp(cached);
-            }
-            else
-            {
-                current = RollSingleBirthRoot(worldSeed, personId, rootId, Math.Max(1, elementalRootCount), _config);
-            }
-
+            RootAffinityProfile current = GetOrCreateLocked(worldSeed, personId, rootId, elementalRootCount);
             RootAffinityProfile clamped = Clamp(new RootAffinityProfile(current.Grade, current.Affinity + delta));
-            if (byRoot is null)
+
+            if (!_activeData.Characters.TryGetValue(personId, out Dictionary<string, RootAffinityProfile>? byRoot))
             {
                 byRoot = new Dictionary<string, RootAffinityProfile>(StringComparer.Ordinal);
                 _activeData.Characters[personId] = byRoot;
@@ -283,12 +395,27 @@ public static class RootAffinityStore
         }
     }
 
-    /// <summary>
-    /// Retained for API compatibility; persistence is now embedded directly into each game save
-    /// via EmbedIntoSnapshot on SaveAsync / SaveToSlotAsync.
-    /// </summary>
     public static void PersistActiveWorld()
     {
+    }
+
+    private static RootAffinityProfile GetOrCreateLocked(int worldSeed, string personId, string rootId, int elementalRootCount)
+    {
+        if (_activeData.Characters.TryGetValue(personId, out Dictionary<string, RootAffinityProfile>? byRoot) &&
+            byRoot.TryGetValue(rootId, out RootAffinityProfile? saved))
+        {
+            return Clamp(saved);
+        }
+
+        (int, string, string) key = (worldSeed, personId, rootId);
+        if (Cache.TryGetValue(key, out RootAffinityProfile? cached))
+        {
+            return cached;
+        }
+
+        RootAffinityProfile rolled = RollSingleBirthRoot(worldSeed, personId, rootId, Math.Max(1, elementalRootCount), _config);
+        Cache[key] = rolled;
+        return rolled;
     }
 
     private static void BindWorldLocked(WorldSnapshot world)
@@ -319,6 +446,7 @@ public static class RootAffinityStore
         _activePlayerPersonId = world.PlayerPersonId;
         _activePlayer = world.PersonById(world.PlayerPersonId);
         Cache.Clear();
+        PendingAffinityDeltas.Clear();
 
         WorldRootAffinitySaveFile nextData = new()
         {
@@ -329,7 +457,6 @@ public static class RootAffinityStore
         int embeddedCount = ReadEmbeddedCharactersLocked(world, nextData);
         if (embeddedCount == 0)
         {
-            // One-time read-only migration for saves created with v1.4.1 (which wrote to data/world_<id>.json).
             WorldRootAffinitySaveFile? legacy = TryLoadLegacyWorldFileLocked(world.WorldId, world.WorldSeed);
             if (legacy is not null)
             {
@@ -343,6 +470,112 @@ public static class RootAffinityStore
         {
             SeedMissingCharactersLocked(world);
         }
+    }
+
+    private static Dictionary<string, RootAffinityProfile> BuildAuthoritativeRootsLocked(
+        int worldSeed,
+        WorldCharacter person,
+        bool consumePendingDeltas)
+    {
+        Dictionary<string, RootAffinityProfile> result = new(StringComparer.Ordinal);
+        List<string> elementalRoots = ExtractElementalRoots(person.Profile.SpiritualRootIds);
+        Dictionary<string, RootAffinityProfile>? embedded = ReadAllEmbeddedProfiles(person);
+        _activeData.Characters.TryGetValue(person.PersonId, out Dictionary<string, RootAffinityProfile>? saved);
+
+        HashSet<string> allRootIds = new(elementalRoots, StringComparer.Ordinal);
+        if (embedded is not null)
+        {
+            foreach (string key in embedded.Keys)
+            {
+                allRootIds.Add(key);
+            }
+        }
+
+        if (saved is not null)
+        {
+            foreach (string key in saved.Keys)
+            {
+                allRootIds.Add(key);
+            }
+        }
+
+        int n = Math.Max(1, elementalRoots.Count);
+        foreach (string rootId in allRootIds)
+        {
+            RootAffinityProfile profile;
+            if (embedded is not null && embedded.TryGetValue(rootId, out RootAffinityProfile? emb))
+            {
+                profile = Clamp(emb);
+            }
+            else if (saved is not null && saved.TryGetValue(rootId, out RootAffinityProfile? sv))
+            {
+                profile = Clamp(sv);
+            }
+            else
+            {
+                profile = GetOrCreateLocked(worldSeed, person.PersonId, rootId, n);
+            }
+
+            (Guid, string, string) pendingKey = (_activeWorldId, person.PersonId, rootId);
+            if (PendingAffinityDeltas.TryGetValue(pendingKey, out int pending) && pending != 0)
+            {
+                profile = Clamp(new RootAffinityProfile(profile.Grade, profile.Affinity + pending));
+                if (consumePendingDeltas)
+                {
+                    PendingAffinityDeltas.Remove(pendingKey);
+                }
+            }
+
+            result[rootId] = profile;
+        }
+
+        return result;
+    }
+
+    private static bool TryReadEmbeddedProfile(WorldCharacter person, string rootId, out RootAffinityProfile profile)
+    {
+        profile = default!;
+        IReadOnlyDictionary<string, long>? events = person.Crafts?.LastPracticeEvents;
+        if (events is null
+            || !events.TryGetValue(EmbeddedGradesKey, out long packedGrades)
+            || !events.TryGetValue(EmbeddedAffinitiesKey, out long packedAffinities))
+        {
+            return false;
+        }
+
+        if ((packedGrades & EmbeddedVersionFlag) == 0L || (packedAffinities & EmbeddedVersionFlag) == 0L)
+        {
+            return false;
+        }
+
+        int idx = Array.IndexOf(CanonicalRoots, rootId);
+        if (idx < 0)
+        {
+            return false;
+        }
+
+        int grade = (int)((packedGrades >> (idx * 4)) & 0xFL);
+        int affinity = (int)((packedAffinities >> (idx * 10)) & 0x3FFL);
+        if (grade <= 0 || affinity <= 0)
+        {
+            return false;
+        }
+
+        profile = new RootAffinityProfile(grade, affinity);
+        return true;
+    }
+
+    private static Dictionary<string, RootAffinityProfile>? ReadAllEmbeddedProfiles(WorldCharacter person)
+    {
+        IReadOnlyDictionary<string, long>? events = person.Crafts?.LastPracticeEvents;
+        if (events is null
+            || !events.TryGetValue(EmbeddedGradesKey, out long packedGrades)
+            || !events.TryGetValue(EmbeddedAffinitiesKey, out long packedAffinities))
+        {
+            return null;
+        }
+
+        return UnpackProfiles(packedGrades, packedAffinities);
     }
 
     private static int ReadEmbeddedCharactersLocked(WorldSnapshot world, WorldRootAffinitySaveFile target)
@@ -375,15 +608,7 @@ public static class RootAffinityStore
                 continue;
             }
 
-            IReadOnlyDictionary<string, long>? events = person.Crafts?.LastPracticeEvents;
-            if (events is null
-                || !events.TryGetValue(EmbeddedGradesKey, out long packedGrades)
-                || !events.TryGetValue(EmbeddedAffinitiesKey, out long packedAffinities))
-            {
-                continue;
-            }
-
-            Dictionary<string, RootAffinityProfile>? unpacked = UnpackProfiles(packedGrades, packedAffinities);
+            Dictionary<string, RootAffinityProfile>? unpacked = ReadAllEmbeddedProfiles(person);
             if (unpacked is null || unpacked.Count == 0)
             {
                 continue;
@@ -404,7 +629,7 @@ public static class RootAffinityStore
         return count;
     }
 
-    private static WorldCharacter[]? EmbedListLocked(IReadOnlyList<WorldCharacter> list)
+    private static WorldCharacter[]? EmbedListLocked(IReadOnlyList<WorldCharacter> list, int worldSeed)
     {
         if (list.Count == 0)
         {
@@ -420,11 +645,13 @@ public static class RootAffinityStore
                 continue;
             }
 
-            if (!_activeData.Characters.TryGetValue(person.PersonId, out Dictionary<string, RootAffinityProfile>? byRoot)
-                || byRoot.Count == 0)
+            Dictionary<string, RootAffinityProfile> byRoot = BuildAuthoritativeRootsLocked(worldSeed, person, consumePendingDeltas: true);
+            if (byRoot.Count == 0)
             {
                 continue;
             }
+
+            _activeData.Characters[person.PersonId] = byRoot;
 
             (long packedGrades, long packedAffinities) = PackProfiles(byRoot);
             if (packedGrades == 0L || packedAffinities == 0L)
@@ -440,20 +667,7 @@ public static class RootAffinityStore
                 continue;
             }
 
-            CraftState craftState = person.Crafts ?? CraftState.Empty;
-            Dictionary<string, long> nextEvents = existingEvents is not null
-                ? new Dictionary<string, long>(existingEvents, StringComparer.Ordinal)
-                : new Dictionary<string, long>(StringComparer.Ordinal);
-            nextEvents[EmbeddedGradesKey] = packedGrades;
-            nextEvents[EmbeddedAffinitiesKey] = packedAffinities;
-
-            WorldCharacter updated = person with
-            {
-                Crafts = craftState with
-                {
-                    LastPracticeEvents = nextEvents
-                }
-            };
+            WorldCharacter updated = WithPackedRoots(person, packedGrades, packedAffinities);
 
             if (copy is null)
             {
@@ -468,6 +682,25 @@ public static class RootAffinityStore
         }
 
         return copy;
+    }
+
+    private static WorldCharacter WithPackedRoots(WorldCharacter person, long packedGrades, long packedAffinities)
+    {
+        CraftState craftState = person.Crafts ?? CraftState.Empty;
+        IReadOnlyDictionary<string, long>? existingEvents = person.Crafts?.LastPracticeEvents;
+        Dictionary<string, long> nextEvents = existingEvents is not null
+            ? new Dictionary<string, long>(existingEvents, StringComparer.Ordinal)
+            : new Dictionary<string, long>(StringComparer.Ordinal);
+        nextEvents[EmbeddedGradesKey] = packedGrades;
+        nextEvents[EmbeddedAffinitiesKey] = packedAffinities;
+
+        return person with
+        {
+            Crafts = craftState with
+            {
+                LastPracticeEvents = nextEvents
+            }
+        };
     }
 
     private static (long Grades, long Affinities) PackProfiles(Dictionary<string, RootAffinityProfile> byRoot)
